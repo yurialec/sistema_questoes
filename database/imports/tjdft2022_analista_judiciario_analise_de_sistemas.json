@@ -14,11 +14,26 @@
         "enunciado": "“Justiça é consciência, não uma consciência pessoal, mas a consciência de toda a humanidade. Aqueles que reconhecem claramente a voz de suas próprias consciências normalmente reconhecem também a voz da justiça.” (Alexander Solzhenitsyn)\nA afirmação que está de acordo com a estruturação e a significação desse pensamento é:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "a conjunção “mas” mostra uma oposição entre “consciência” e “consciência de toda a humanidade”;"},
-          {"letra": "B", "descricao": "ao dizer que justiça é a consciência de toda a humanidade, o autor mostra uma marca da justiça: a imparcialidade;"},
-          {"letra": "C", "descricao": "o segmento “não uma consciência pessoal” corrige o erro do emprego do termo “consciência” no trecho anterior;"},
-          {"letra": "D", "descricao": "o segundo período amplia a informação do texto, uma espécie de consequência da afirmação anterior;"},
-          {"letra": "E", "descricao": "o termo “normalmente” indica que o processo de reconhecimento ocorre de forma particular em cada cidadão."}
+          {
+            "letra": "A",
+            "descricao": "a conjunção “mas” mostra uma oposição entre “consciência” e “consciência de toda a humanidade”;"
+          },
+          {
+            "letra": "B",
+            "descricao": "ao dizer que justiça é a consciência de toda a humanidade, o autor mostra uma marca da justiça: a imparcialidade;"
+          },
+          {
+            "letra": "C",
+            "descricao": "o segmento “não uma consciência pessoal” corrige o erro do emprego do termo “consciência” no trecho anterior;"
+          },
+          {
+            "letra": "D",
+            "descricao": "o segundo período amplia a informação do texto, uma espécie de consequência da afirmação anterior;"
+          },
+          {
+            "letra": "E",
+            "descricao": "o termo “normalmente” indica que o processo de reconhecimento ocorre de forma particular em cada cidadão."
+          }
         ]
       },
       {
@@ -28,11 +43,26 @@
         "enunciado": "“Quando se julga por indução e sem o necessário conhecimento dos fatos, às vezes chega-se a ser injusto até mesmo com os malfeitores.”\nO raciocínio abaixo que deve ser considerado como indutivo é:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "Os funcionários públicos folgam amanhã, por isso meu marido ficará em casa:"},
-          {"letra": "B", "descricao": "Todos os juízes procuram julgar corretamente, por isso é o que ele também procura;"},
-          {"letra": "C", "descricao": "Nos dias de semana os mercados abrem, por isso deixarei para comprar isso amanhã:"},
-          {"letra": "D", "descricao": "No inverno, chove todos os dias, por isso vou comprar um guarda-chuva:"},
-          {"letra": "E", "descricao": "Ontem nevou bastante, por isso as estradas devem estar intransitáveis."}
+          {
+            "letra": "A",
+            "descricao": "Os funcionários públicos folgam amanhã, por isso meu marido ficará em casa:"
+          },
+          {
+            "letra": "B",
+            "descricao": "Todos os juízes procuram julgar corretamente, por isso é o que ele também procura;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Nos dias de semana os mercados abrem, por isso deixarei para comprar isso amanhã:"
+          },
+          {
+            "letra": "D",
+            "descricao": "No inverno, chove todos os dias, por isso vou comprar um guarda-chuva:"
+          },
+          {
+            "letra": "E",
+            "descricao": "Ontem nevou bastante, por isso as estradas devem estar intransitáveis."
+          }
         ]
       },
       {
@@ -42,11 +72,26 @@
         "enunciado": "“Todos aqueles que devem deliberar sobre quaisquer questões devem manter-se imunes ao ódio e à simpatia, à ira e ao sentimentalismo.”\nTratando-se de um pensamento dirigido àqueles que julgam, o seu autor recomenda que eles:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "pratiquem a caridade em relação ao próximo;"},
-          {"letra": "B", "descricao": "deixem de lado, no julgamento, questões pessoais;"},
-          {"letra": "C", "descricao": "não abandonem o sentimento ao julgarem;"},
-          {"letra": "D", "descricao": "considerem sempre a realidade do próximo;"},
-          {"letra": "E", "descricao": "privilegiem sempre a verdade."}
+          {
+            "letra": "A",
+            "descricao": "pratiquem a caridade em relação ao próximo;"
+          },
+          {
+            "letra": "B",
+            "descricao": "deixem de lado, no julgamento, questões pessoais;"
+          },
+          {
+            "letra": "C",
+            "descricao": "não abandonem o sentimento ao julgarem;"
+          },
+          {
+            "letra": "D",
+            "descricao": "considerem sempre a realidade do próximo;"
+          },
+          {
+            "letra": "E",
+            "descricao": "privilegiem sempre a verdade."
+          }
         ]
       },
       {
@@ -56,11 +101,26 @@
         "enunciado": "Chegaram todos atrasados; além disso, não trouxeram as encomendas.\nNessa frase, aparece o conector “além disso” com valor de adição; a frase abaixo em que NÃO há um conector do mesmo valor aditivo é:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "Além de usar máscara, os passageiros dos ônibus deviam estar mais separados uns dos outros;"},
-          {"letra": "B", "descricao": "Ainda por cima, as pessoas parecem considerar que a pandemia já acabou;"},
-          {"letra": "C", "descricao": "Corria o risco de contrair a doença e mesmo assim não se importava;"},
-          {"letra": "D", "descricao": "Nem a máscara nem o álcool protegem integralmente contra a Covid;"},
-          {"letra": "E", "descricao": "Não só a pandemia não terminou, como também novas cepas são esperadas."}
+          {
+            "letra": "A",
+            "descricao": "Além de usar máscara, os passageiros dos ônibus deviam estar mais separados uns dos outros;"
+          },
+          {
+            "letra": "B",
+            "descricao": "Ainda por cima, as pessoas parecem considerar que a pandemia já acabou;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Corria o risco de contrair a doença e mesmo assim não se importava;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Nem a máscara nem o álcool protegem integralmente contra a Covid;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Não só a pandemia não terminou, como também novas cepas são esperadas."
+          }
         ]
       },
       {
@@ -70,11 +130,26 @@
         "enunciado": "“A arte de interrogar não é tão fácil como se pensa. É mais uma arte de mestres do que discípulos; é preciso já ter aprendido muitas coisas para saber perguntar o que não se sabe.”\nA frase abaixo que mostra uma interrogação, ainda que indireta, é:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "Sei o porquê de ele ter chegado atrasado;"},
-          {"letra": "B", "descricao": "Vi quando o táxi capotou;"},
-          {"letra": "C", "descricao": "Desconheço onde ele mora;"},
-          {"letra": "D", "descricao": "Vi como ela fez isso;"},
-          {"letra": "E", "descricao": "Queria conhecer todas as respostas."}
+          {
+            "letra": "A",
+            "descricao": "Sei o porquê de ele ter chegado atrasado;"
+          },
+          {
+            "letra": "B",
+            "descricao": "Vi quando o táxi capotou;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Desconheço onde ele mora;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Vi como ela fez isso;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Queria conhecer todas as respostas."
+          }
         ]
       },
       {
@@ -84,11 +159,26 @@
         "enunciado": "“E da minha fidelidade não se deveria duvidar; pois, tendo-a sempre observado, não devo aprender a rompê-la agora; e quem foi fiel e bom por quarenta e três anos, como eu, não deve poder mudar de natureza: da minha fidelidade e da minha bondade é testemunha a minha pobreza.”\nNesse pensamento, o autor utiliza os adjetivos “fiel e bom” e, em seguida, os substantivos correspondentes “fidelidade” e “bondade”.\nA opção abaixo em que os dois adjetivos citados mostram substantivos adequados é:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "sensato e esperto / sensatez e espertez;"},
-          {"letra": "B", "descricao": "claro e escuro / clareza e escureza;"},
-          {"letra": "C", "descricao": "alto e gordo / altura e magrura;"},
-          {"letra": "D", "descricao": "fundo e profundo / fundeza e profundeza;"},
-          {"letra": "E", "descricao": "liso e áspero / lisibilidade e asperidade."}
+          {
+            "letra": "A",
+            "descricao": "sensato e esperto / sensatez e espertez;"
+          },
+          {
+            "letra": "B",
+            "descricao": "claro e escuro / clareza e escureza;"
+          },
+          {
+            "letra": "C",
+            "descricao": "alto e gordo / altura e magrura;"
+          },
+          {
+            "letra": "D",
+            "descricao": "fundo e profundo / fundeza e profundeza;"
+          },
+          {
+            "letra": "E",
+            "descricao": "liso e áspero / lisibilidade e asperidade."
+          }
         ]
       },
       {
@@ -98,11 +188,26 @@
         "enunciado": "“Não há nada que demonstre tão bem a grandeza e a potência da inteligência humana, nem a superioridade e a nobreza do homem, como o fato de ele poder conhecer, compreender por completo e sentir fortemente a sua pequenez.”\nOs termos desse pensamento mostram paralelismo perfeito nos seguintes segmentos:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "“Não há nada” / “como o fato”;"},
-          {"letra": "B", "descricao": "“que demonstre” / “de ele poder conhecer”;"},
-          {"letra": "C", "descricao": "“a grandeza e a potência da inteligência humana” / “a superioridade e a nobreza do homem”;"},
-          {"letra": "D", "descricao": "“poder conhecer” / “compreender por completo”;"},
-          {"letra": "E", "descricao": "“como o fato de ele poder conhecer” / “compreender por completo e sentir fortemente”."}
+          {
+            "letra": "A",
+            "descricao": "“Não há nada” / “como o fato”;"
+          },
+          {
+            "letra": "B",
+            "descricao": "“que demonstre” / “de ele poder conhecer”;"
+          },
+          {
+            "letra": "C",
+            "descricao": "“a grandeza e a potência da inteligência humana” / “a superioridade e a nobreza do homem”;"
+          },
+          {
+            "letra": "D",
+            "descricao": "“poder conhecer” / “compreender por completo”;"
+          },
+          {
+            "letra": "E",
+            "descricao": "“como o fato de ele poder conhecer” / “compreender por completo e sentir fortemente”."
+          }
         ]
       },
       {
@@ -112,11 +217,26 @@
         "enunciado": "“A liberdade, como a vida, só a merece quem deve conquistá-la a cada dia!”\nEssa frase exemplifica um caso de linguagem figurada que é um(a):",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "pleonasmo, com a repetição da palavra “liberdade” por meio do pronome pessoal em “a merece”;"},
-          {"letra": "B", "descricao": "hipérbole, com a expressão “deve conquistá-la a cada dia”, já que indica um exagero;"},
-          {"letra": "C", "descricao": "elipse do termo “liberdade” no segmento “só a merece quem deve conquistá-la”:"},
-          {"letra": "D", "descricao": "ironia na comparação “como a vida”, igualando duas realidades muito diferentes: a liberdade e a vida;"},
-          {"letra": "E", "descricao": "anacoluto com o termo inicial “liberdade”, já que ele não mostra continuidade sintática na frase."}
+          {
+            "letra": "A",
+            "descricao": "pleonasmo, com a repetição da palavra “liberdade” por meio do pronome pessoal em “a merece”;"
+          },
+          {
+            "letra": "B",
+            "descricao": "hipérbole, com a expressão “deve conquistá-la a cada dia”, já que indica um exagero;"
+          },
+          {
+            "letra": "C",
+            "descricao": "elipse do termo “liberdade” no segmento “só a merece quem deve conquistá-la”:"
+          },
+          {
+            "letra": "D",
+            "descricao": "ironia na comparação “como a vida”, igualando duas realidades muito diferentes: a liberdade e a vida;"
+          },
+          {
+            "letra": "E",
+            "descricao": "anacoluto com o termo inicial “liberdade”, já que ele não mostra continuidade sintática na frase."
+          }
         ]
       },
       {
@@ -126,11 +246,26 @@
         "enunciado": "“Os regimes que reprimem a liberdade da palavra, por se incomodarem com a liberdade que ela difunde, fazem como as crianças que fecham os olhos para não serem vistas.”\nSobre esse pensamento, é correto afirmar que:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "o segmento “que reprimem a liberdade da palavra” explica o termo anterior:"},
-          {"letra": "B", "descricao": "o termo “da palavra” marca o paciente de “liberdade”;"},
-          {"letra": "C", "descricao": "“por se incomodarem com a liberdade que ela difunde” indica a consequência da repressão da liberdade da palavra;"},
-          {"letra": "D", "descricao": "a comparação com as crianças marca uma atitude infantil dos regimes citados:"},
-          {"letra": "E", "descricao": "“que fecham os olhos para não serem vistas” mostra uma ação claramente irracional."}
+          {
+            "letra": "A",
+            "descricao": "o segmento “que reprimem a liberdade da palavra” explica o termo anterior:"
+          },
+          {
+            "letra": "B",
+            "descricao": "o termo “da palavra” marca o paciente de “liberdade”;"
+          },
+          {
+            "letra": "C",
+            "descricao": "“por se incomodarem com a liberdade que ela difunde” indica a consequência da repressão da liberdade da palavra;"
+          },
+          {
+            "letra": "D",
+            "descricao": "a comparação com as crianças marca uma atitude infantil dos regimes citados:"
+          },
+          {
+            "letra": "E",
+            "descricao": "“que fecham os olhos para não serem vistas” mostra uma ação claramente irracional."
+          }
         ]
       },
       {
@@ -140,11 +275,26 @@
         "enunciado": "“Também leio livros, muitos livros: mas com eles aprendo menos do que com a vida. Apenas um livro me ensinou muito: o dicionário. Oh, o dicionário, adoro-o. Mas também adoro a estrada, um dicionário muito mais maravilhoso.”\nDepreende-se desse pensamento que seu autor:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "nada aprende com os livros, com exceção do dicionário;"},
-          {"letra": "B", "descricao": "deve tudo que conhece ao dicionário;"},
-          {"letra": "C", "descricao": "adquire conhecimentos com as viagens que realiza;"},
-          {"letra": "D", "descricao": "conhece o mundo por meio da experiência de vida;"},
-          {"letra": "E", "descricao": "constatou que os dicionários registram o melhor da vida"}
+          {
+            "letra": "A",
+            "descricao": "nada aprende com os livros, com exceção do dicionário;"
+          },
+          {
+            "letra": "B",
+            "descricao": "deve tudo que conhece ao dicionário;"
+          },
+          {
+            "letra": "C",
+            "descricao": "adquire conhecimentos com as viagens que realiza;"
+          },
+          {
+            "letra": "D",
+            "descricao": "conhece o mundo por meio da experiência de vida;"
+          },
+          {
+            "letra": "E",
+            "descricao": "constatou que os dicionários registram o melhor da vida"
+          }
         ]
       }
     ]
@@ -164,11 +314,26 @@
         "enunciado": "The title of the text implies that the author will:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "report an event;"},
-          {"letra": "B", "descricao": "provide some advice;"},
-          {"letra": "C", "descricao": "support an argument;"},
-          {"letra": "D", "descricao": "give a few instructions;"},
-          {"letra": "E", "descricao": "complain about a proposal."}
+          {
+            "letra": "A",
+            "descricao": "report an event;"
+          },
+          {
+            "letra": "B",
+            "descricao": "provide some advice;"
+          },
+          {
+            "letra": "C",
+            "descricao": "support an argument;"
+          },
+          {
+            "letra": "D",
+            "descricao": "give a few instructions;"
+          },
+          {
+            "letra": "E",
+            "descricao": "complain about a proposal."
+          }
         ]
       },
       {
@@ -178,11 +343,26 @@
         "enunciado": "Based on the text, mark the statements below as TRUE (T) or FALSE (F).\n( ) Unlike a computer, it is hard for our brain to classify objects according to a specific purpose.\n( ) The author rules out the possibility that computers may emulate the human brain someday.\n( ) The brain adapts as one both matures and becomes more knowledgeable.\nThe statements are, respectively:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "F – T – T;"},
-          {"letra": "B", "descricao": "T – F – F;"},
-          {"letra": "C", "descricao": "F – T – F;"},
-          {"letra": "D", "descricao": "F – F – T;"},
-          {"letra": "E", "descricao": "T – T – F."}
+          {
+            "letra": "A",
+            "descricao": "F – T – T;"
+          },
+          {
+            "letra": "B",
+            "descricao": "T – F – F;"
+          },
+          {
+            "letra": "C",
+            "descricao": "F – T – F;"
+          },
+          {
+            "letra": "D",
+            "descricao": "F – F – T;"
+          },
+          {
+            "letra": "E",
+            "descricao": "T – T – F."
+          }
         ]
       },
       {
@@ -192,11 +372,26 @@
         "enunciado": "According to the author, explaining the brain as a computer is:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "inaccurate;"},
-          {"letra": "B", "descricao": "impartial;"},
-          {"letra": "C", "descricao": "faultless;"},
-          {"letra": "D", "descricao": "reliable;"},
-          {"letra": "E", "descricao": "precise."}
+          {
+            "letra": "A",
+            "descricao": "inaccurate;"
+          },
+          {
+            "letra": "B",
+            "descricao": "impartial;"
+          },
+          {
+            "letra": "C",
+            "descricao": "faultless;"
+          },
+          {
+            "letra": "D",
+            "descricao": "reliable;"
+          },
+          {
+            "letra": "E",
+            "descricao": "precise."
+          }
         ]
       },
       {
@@ -206,11 +401,26 @@
         "enunciado": "“Whereas” in “A computer is built from static parts, whereas your brain constantly rewires itself as you age and learn” introduces a(n):",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "cause;"},
-          {"letra": "B", "descricao": "contrast;"},
-          {"letra": "C", "descricao": "condition;"},
-          {"letra": "D", "descricao": "illustration;"},
-          {"letra": "E", "descricao": "explanation."}
+          {
+            "letra": "A",
+            "descricao": "cause;"
+          },
+          {
+            "letra": "B",
+            "descricao": "contrast;"
+          },
+          {
+            "letra": "C",
+            "descricao": "condition;"
+          },
+          {
+            "letra": "D",
+            "descricao": "illustration;"
+          },
+          {
+            "letra": "E",
+            "descricao": "explanation."
+          }
         ]
       },
       {
@@ -220,11 +430,26 @@
         "enunciado": "The passage in which the verb phrase indicates a necessity is:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "“this incredible ability of the brain […] may be fundamental”;"},
-          {"letra": "B", "descricao": "“some engineers can come up with something”;"},
-          {"letra": "C", "descricao": "“computers don’t work this way”;"},
-          {"letra": "D", "descricao": "“brains don’t store information”;"},
-          {"letra": "E", "descricao": "“it must regulate a body”."}
+          {
+            "letra": "A",
+            "descricao": "“this incredible ability of the brain […] may be fundamental”;"
+          },
+          {
+            "letra": "B",
+            "descricao": "“some engineers can come up with something”;"
+          },
+          {
+            "letra": "C",
+            "descricao": "“computers don’t work this way”;"
+          },
+          {
+            "letra": "D",
+            "descricao": "“brains don’t store information”;"
+          },
+          {
+            "letra": "E",
+            "descricao": "“it must regulate a body”."
+          }
         ]
       }
     ]
@@ -244,11 +469,26 @@
         "enunciado": "O prefeito do Município Alfa decidiu promover uma ampla reestruturação da Administração pública indireta. Para tanto, decidiu que fosse elaborado um estudo preliminar, de modo a delinear os contornos gerais de: (1) duas entidades com personalidade jurídica própria, para a execução dos serviços públicos de limpeza urbana e de administração de cemitérios públicos; e (2) de órgãos específicos, a serem criados no âmbito da Secretaria de Saúde e da Secretaria de Ordem Pública, de modo a aumentar a especialização e, consequentemente, o nível de eficiência estatal.\nÉ correto afirmar que:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "em (1) são mencionados exemplos de descentralização administrativa por especificação e em (2) de descentralização administrativa por serviços:"},
-          {"letra": "B", "descricao": "em (1) são mencionados exemplos de desconcentração administrativa por especificação e em (2) de desconcentração administrativa por serviços:"},
-          {"letra": "C", "descricao": "em (1) são mencionados exemplos de descentralização administrativa por serviços e em (2) de desconcentração administrativa:"},
-          {"letra": "D", "descricao": "em (1) são mencionados exemplos de desestatização por serviços e em (2) de descentralização administrativa por eficiência:"},
-          {"letra": "E", "descricao": "em (1) são mencionados exemplos de desestatização por serviços e em (2) de estatização por padrão de eficiência."}
+          {
+            "letra": "A",
+            "descricao": "em (1) são mencionados exemplos de descentralização administrativa por especificação e em (2) de descentralização administrativa por serviços:"
+          },
+          {
+            "letra": "B",
+            "descricao": "em (1) são mencionados exemplos de desconcentração administrativa por especificação e em (2) de desconcentração administrativa por serviços:"
+          },
+          {
+            "letra": "C",
+            "descricao": "em (1) são mencionados exemplos de descentralização administrativa por serviços e em (2) de desconcentração administrativa:"
+          },
+          {
+            "letra": "D",
+            "descricao": "em (1) são mencionados exemplos de desestatização por serviços e em (2) de descentralização administrativa por eficiência:"
+          },
+          {
+            "letra": "E",
+            "descricao": "em (1) são mencionados exemplos de desestatização por serviços e em (2) de estatização por padrão de eficiência."
+          }
         ]
       },
       {
@@ -258,11 +498,26 @@
         "enunciado": "Maria, servidora pública federal, foi aposentada por incapacidade permanente. Após algum tempo, junta médica oficial declarou insubsistentes os motivos da aposentadoria.\nComo Maria estava plenamente apta ao exercício das funções que sempre desempenhou, deve ocorrer o(a) seu/sua:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "aproveitamento;"},
-          {"letra": "B", "descricao": "reintegração;"},
-          {"letra": "C", "descricao": "readaptação;"},
-          {"letra": "D", "descricao": "recondução;"},
-          {"letra": "E", "descricao": "reversão."}
+          {
+            "letra": "A",
+            "descricao": "aproveitamento;"
+          },
+          {
+            "letra": "B",
+            "descricao": "reintegração;"
+          },
+          {
+            "letra": "C",
+            "descricao": "readaptação;"
+          },
+          {
+            "letra": "D",
+            "descricao": "recondução;"
+          },
+          {
+            "letra": "E",
+            "descricao": "reversão."
+          }
         ]
       },
       {
@@ -272,11 +527,26 @@
         "enunciado": "Joana, jovem e renomada escritora de livros infantis, faleceu. O mais velho dos seus herdeiros, com 18 anos de idade, preocupado com a situação dos livros, que geravam uma elevada renda para Joana, questionou um advogado a respeito da proteção constitucional oferecida a direitos dessa natureza.\nO advogado respondeu, corretamente, que o direito de utilização, publicação ou reprodução das obras de Joana pertence:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "de modo exclusivo e em caráter perpétuo, aos herdeiros;"},
-          {"letra": "B", "descricao": "de modo exclusivo e pelo tempo que a lei fixar, aos herdeiros;"},
-          {"letra": "C", "descricao": "ao poder público, não aos herdeiros, que têm assegurado o direito de participação nos lucros obtidos;"},
-          {"letra": "D", "descricao": "ao público em geral, não aos herdeiros, que têm assegurado o direito de participação nos lucros obtidos;"},
-          {"letra": "E", "descricao": "aos herdeiros, ao poder público e ao público em geral, assegurando-se aos primeiros o direito de participação nos lucros."}
+          {
+            "letra": "A",
+            "descricao": "de modo exclusivo e em caráter perpétuo, aos herdeiros;"
+          },
+          {
+            "letra": "B",
+            "descricao": "de modo exclusivo e pelo tempo que a lei fixar, aos herdeiros;"
+          },
+          {
+            "letra": "C",
+            "descricao": "ao poder público, não aos herdeiros, que têm assegurado o direito de participação nos lucros obtidos;"
+          },
+          {
+            "letra": "D",
+            "descricao": "ao público em geral, não aos herdeiros, que têm assegurado o direito de participação nos lucros obtidos;"
+          },
+          {
+            "letra": "E",
+            "descricao": "aos herdeiros, ao poder público e ao público em geral, assegurando-se aos primeiros o direito de participação nos lucros."
+          }
         ]
       },
       {
@@ -286,11 +556,26 @@
         "enunciado": "A Lei federal nº XX impôs a todos os cidadãos determinada obrigação de caráter cívico, a ser cumprida em certos períodos por aqueles que fossem sorteados. João, em razão de suas convicções políticas, decidiu que não iria cumprir a obrigação.\nÀ luz da sistemática constitucional, João:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "não poderá sofrer consequência desfavorável, por ter exercido plenamente a sua liberdade de consciência, que não pode ser afrontada pelo poder público, sob pena de violação à dignidade da pessoa humana;"},
-          {"letra": "B", "descricao": "preservará o direito de votar, mas ficará inelegível, consequência que será afastada caso cumpra a prestação alternativa fixada em lei;"},
-          {"letra": "C", "descricao": "deverá cumprir a prestação alternativa fixada em lei e, caso se recuse, terá a cidadania suspensa em suas acepções ativa e passiva;"},
-          {"letra": "D", "descricao": "terá os direitos políticos suspensos, os quais serão restabelecidos caso cumpra a prestação alternativa fixada em lei;"},
-          {"letra": "E", "descricao": "deverá cumprir a prestação alternativa fixada em lei e, caso se recuse, ficará inelegível."}
+          {
+            "letra": "A",
+            "descricao": "não poderá sofrer consequência desfavorável, por ter exercido plenamente a sua liberdade de consciência, que não pode ser afrontada pelo poder público, sob pena de violação à dignidade da pessoa humana;"
+          },
+          {
+            "letra": "B",
+            "descricao": "preservará o direito de votar, mas ficará inelegível, consequência que será afastada caso cumpra a prestação alternativa fixada em lei;"
+          },
+          {
+            "letra": "C",
+            "descricao": "deverá cumprir a prestação alternativa fixada em lei e, caso se recuse, terá a cidadania suspensa em suas acepções ativa e passiva;"
+          },
+          {
+            "letra": "D",
+            "descricao": "terá os direitos políticos suspensos, os quais serão restabelecidos caso cumpra a prestação alternativa fixada em lei;"
+          },
+          {
+            "letra": "E",
+            "descricao": "deverá cumprir a prestação alternativa fixada em lei e, caso se recuse, ficará inelegível."
+          }
         ]
       },
       {
@@ -300,11 +585,26 @@
         "enunciado": "Após grande mobilização dos servidores públicos do Estado Alfa, foi promulgada a Lei estadual nº XX. De acordo com esse diploma normativo, os servidores públicos, titulares de cargos de provimento efetivo, que ocupassem cargos em comissão por um período mínimo de oito anos consecutivos, fariam jus à incorporação do respectivo valor à remuneração do cargo efetivo.\nIrresignado com o teor da Lei estadual nº XX, o governador do Estado solicitou que fosse analisada a sua compatibilidade com a ordem constitucional, concluindo-se, corretamente, que esse diploma normativo é:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "inconstitucional, pois é vedada a incorporação de vantagens vinculadas ao exercício de função de confiança ou de cargo em comissão à remuneração do cargo efetivo;"},
-          {"letra": "B", "descricao": "inconstitucional, pois a não extensão do benefício da incorporação às vantagens vinculadas ao exercício de função de confiança caracteriza distinção arbitrária;"},
-          {"letra": "C", "descricao": "inconstitucional, pois somente as vantagens vinculadas ao exercício de função de confiança podem ser incorporadas à remuneração do cargo efetivo;"},
-          {"letra": "D", "descricao": "constitucional, desde que seja assegurada a incorporação proporcional da vantagem caso os oito anos consecutivos não sejam integralizados;"},
-          {"letra": "E", "descricao": "constitucional, pois a incorporação das vantagens recebidas pelo servidor público por longos períodos é um imperativo de segurança jurídica"}
+          {
+            "letra": "A",
+            "descricao": "inconstitucional, pois é vedada a incorporação de vantagens vinculadas ao exercício de função de confiança ou de cargo em comissão à remuneração do cargo efetivo;"
+          },
+          {
+            "letra": "B",
+            "descricao": "inconstitucional, pois a não extensão do benefício da incorporação às vantagens vinculadas ao exercício de função de confiança caracteriza distinção arbitrária;"
+          },
+          {
+            "letra": "C",
+            "descricao": "inconstitucional, pois somente as vantagens vinculadas ao exercício de função de confiança podem ser incorporadas à remuneração do cargo efetivo;"
+          },
+          {
+            "letra": "D",
+            "descricao": "constitucional, desde que seja assegurada a incorporação proporcional da vantagem caso os oito anos consecutivos não sejam integralizados;"
+          },
+          {
+            "letra": "E",
+            "descricao": "constitucional, pois a incorporação das vantagens recebidas pelo servidor público por longos períodos é um imperativo de segurança jurídica"
+          }
         ]
       }
     ]
@@ -324,11 +624,26 @@
         "enunciado": "João, servidor público federal ocupante de cargo efetivo, no exercício das funções, opôs resistência injustificada ao andamento de documento e processo.\nDe acordo com o regime jurídico disciplinar da Lei nº 8.112/1990, que lhe é aplicável, observadas as cautelas procedimentais legais, em tese, João, que até então nunca havia praticado qualquer infração funcional, está sujeito à sanção de:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "advertência, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"},
-          {"letra": "B", "descricao": "suspensão, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"},
-          {"letra": "C", "descricao": "suspensão, que terá seu registro cancelado, após o decurso de cinco anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"},
-          {"letra": "D", "descricao": "demissão, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"},
-          {"letra": "E", "descricao": "demissão, que terá seu registro cancelado, após o decurso de cinco anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar."}
+          {
+            "letra": "A",
+            "descricao": "advertência, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"
+          },
+          {
+            "letra": "B",
+            "descricao": "suspensão, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"
+          },
+          {
+            "letra": "C",
+            "descricao": "suspensão, que terá seu registro cancelado, após o decurso de cinco anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"
+          },
+          {
+            "letra": "D",
+            "descricao": "demissão, que terá seu registro cancelado, após o decurso de três anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar;"
+          },
+          {
+            "letra": "E",
+            "descricao": "demissão, que terá seu registro cancelado, após o decurso de cinco anos de efetivo exercício, se João não houver, nesse período, praticado nova infração disciplinar."
+          }
         ]
       },
       {
@@ -338,11 +653,26 @@
         "enunciado": "Em matéria de composição do primeiro grau de jurisdição no Distrito Federal, de acordo com a Lei nº 11.697/2008, que dispõe sobre a Organização Judiciária do Distrito Federal e dos Territórios:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "a Magistratura de primeiro grau do Distrito Federal compõe-se apenas de juízes de direito;"},
-          {"letra": "B", "descricao": "o Tribunal de Justiça não poderá remanejar Varas dentre as Circunscrições Judiciárias;"},
-          {"letra": "C", "descricao": "a especialização de Varas ocorre após votação dos juízes de primeiro grau e mediante estudo técnico;"},
-          {"letra": "D", "descricao": "a especialização de Varas é ato privativo do presidente do Tribunal, sendo desnecessário estudo técnico;"},
-          {"letra": "E", "descricao": "o Tribunal de Justiça poderá utilizar, como critério para criação de novas Circunscrições Judiciárias, as Regiões Administrativas do Distrito Federal, mediante Resolução."}
+          {
+            "letra": "A",
+            "descricao": "a Magistratura de primeiro grau do Distrito Federal compõe-se apenas de juízes de direito;"
+          },
+          {
+            "letra": "B",
+            "descricao": "o Tribunal de Justiça não poderá remanejar Varas dentre as Circunscrições Judiciárias;"
+          },
+          {
+            "letra": "C",
+            "descricao": "a especialização de Varas ocorre após votação dos juízes de primeiro grau e mediante estudo técnico;"
+          },
+          {
+            "letra": "D",
+            "descricao": "a especialização de Varas é ato privativo do presidente do Tribunal, sendo desnecessário estudo técnico;"
+          },
+          {
+            "letra": "E",
+            "descricao": "o Tribunal de Justiça poderá utilizar, como critério para criação de novas Circunscrições Judiciárias, as Regiões Administrativas do Distrito Federal, mediante Resolução."
+          }
         ]
       },
       {
@@ -352,11 +682,26 @@
         "enunciado": "De acordo com o Regimento Interno do Tribunal de Justiça do Distrito Federal e dos Territórios, dar posse aos servidores do quadro do Tribunal de Justiça e àqueles investidos em cargo em comissão é atribuição administrativa do:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "presidente do Tribunal;"},
-          {"letra": "B", "descricao": "governador do Estado;"},
-          {"letra": "C", "descricao": "primeiro vice-presidente do Tribunal;"},
-          {"letra": "D", "descricao": "corregedor do Tribunal;"},
-          {"letra": "E", "descricao": "secretário de Estado de Administração."}
+          {
+            "letra": "A",
+            "descricao": "presidente do Tribunal;"
+          },
+          {
+            "letra": "B",
+            "descricao": "governador do Estado;"
+          },
+          {
+            "letra": "C",
+            "descricao": "primeiro vice-presidente do Tribunal;"
+          },
+          {
+            "letra": "D",
+            "descricao": "corregedor do Tribunal;"
+          },
+          {
+            "letra": "E",
+            "descricao": "secretário de Estado de Administração."
+          }
         ]
       },
       {
@@ -366,11 +711,26 @@
         "enunciado": "A Lei nº 11.697/2008, que dispõe sobre a Organização Judiciária do Distrito Federal e dos Territórios, estabelece que aos juízes de direito cabe, além de processar e julgar os feitos de sua competência:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "inspecionar os serviços cartorários, informando, mensalmente, ao corregedor o resultado das inspeções;"},
-          {"letra": "B", "descricao": "nomear servidores para cargo em comissão e função de confiança na respectiva Secretaria;"},
-          {"letra": "C", "descricao": "conceder a delegação para o exercício da atividade notarial e de registro, bem como extingui-la, na respectiva comarca;"},
-          {"letra": "D", "descricao": "aplicar aos servidores que lhes sejam subordinados penalidades disciplinares que não excedam a trinta dias de suspensão;"},
-          {"letra": "E", "descricao": "regular a atividade do depositário público, dispondo sobre as formas de controle dos bens em depósito, bem como as atividades dos contadores-partidores e distribuidores."}
+          {
+            "letra": "A",
+            "descricao": "inspecionar os serviços cartorários, informando, mensalmente, ao corregedor o resultado das inspeções;"
+          },
+          {
+            "letra": "B",
+            "descricao": "nomear servidores para cargo em comissão e função de confiança na respectiva Secretaria;"
+          },
+          {
+            "letra": "C",
+            "descricao": "conceder a delegação para o exercício da atividade notarial e de registro, bem como extingui-la, na respectiva comarca;"
+          },
+          {
+            "letra": "D",
+            "descricao": "aplicar aos servidores que lhes sejam subordinados penalidades disciplinares que não excedam a trinta dias de suspensão;"
+          },
+          {
+            "letra": "E",
+            "descricao": "regular a atividade do depositário público, dispondo sobre as formas de controle dos bens em depósito, bem como as atividades dos contadores-partidores e distribuidores."
+          }
         ]
       },
       {
@@ -380,11 +740,26 @@
         "enunciado": "No âmbito do Tribunal de Justiça do Distrito Federal e dos Territórios, tramita ação que tem por objeto a declaração de ilegalidade de greve de servidores distritais não regidos pela legislação trabalhista.\nConsoante dispõe o Regimento Interno do Tribunal de Justiça do Distrito Federal e dos Territórios, o processo e julgamento de ações como a mencionada compete:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "ao Conselho Especial;"},
-          {"letra": "B", "descricao": "à Câmara de Uniformização;"},
-          {"letra": "C", "descricao": "ao presidente do Tribunal;"},
-          {"letra": "D", "descricao": "às Turmas Cíveis;"},
-          {"letra": "E", "descricao": "às Câmaras Cíveis."}
+          {
+            "letra": "A",
+            "descricao": "ao Conselho Especial;"
+          },
+          {
+            "letra": "B",
+            "descricao": "à Câmara de Uniformização;"
+          },
+          {
+            "letra": "C",
+            "descricao": "ao presidente do Tribunal;"
+          },
+          {
+            "letra": "D",
+            "descricao": "às Turmas Cíveis;"
+          },
+          {
+            "letra": "E",
+            "descricao": "às Câmaras Cíveis."
+          }
         ]
       }
     ]
@@ -404,151 +779,316 @@
         "enunciado": "Júlio está desenvolvendo uma aplicação e precisa implementar um mecanismo de desfazer/refazer de um editor de texto utilizando o algoritmo LIFO (Last In, First Out).\nPara implementar o algoritmo LIFO, Júlio deve usar a estrutura de dados:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "fila;"},
-          {"letra": "B", "descricao": "pilha;"},
-          {"letra": "C", "descricao": "árvore;"},
-          {"letra": "D", "descricao": "nó folha;"},
-          {"letra": "E", "descricao": "tabela hash."}
+          {
+            "letra": "A",
+            "descricao": "fila;"
+          },
+          {
+            "letra": "B",
+            "descricao": "pilha;"
+          },
+          {
+            "letra": "C",
+            "descricao": "árvore;"
+          },
+          {
+            "letra": "D",
+            "descricao": "nó folha;"
+          },
+          {
+            "letra": "E",
+            "descricao": "tabela hash."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-27",
         "numero": 27,
         "assunto": "Algoritmos de Ordenação",
-        "enunciado": "Analise o código Java a seguir.\n...\nConsidere a seguinte saída no terminal após a execução do código Java apresentado:\n[2, 5, 1, 4, 3]\n[1, 2, 5, 4, 3]\n[1, 2, 4, 5, 3]\n[1, 2, 3, 4, 5]\nO algoritmo de ordenação implementado no código Java apresentado é o:",
+        "enunciado": "Analise o código Java a seguir.\nimport java.util.Arrays;\nclass xSort {\n void xsort(int array[]) {\n int size = array.length;\n for (int step = 1; step < size; step++) {\n int key = array[step];\n int j = step - 1;\n while (j >= 0 && key < array[j]) {\n array[j + 1] = array[j];\n --j;\n }\n array[j + 1] = key;\n System.out.println(Arrays.toString(array));\n }\n }\n public static void main(String args[]) {\n int[] data = { 2, 5, 1, 4, 3 };\n xSort is = new xSort();\n is.xsort(data);\n }\n}\nConsidere a seguinte saída no terminal após a execução do código Java apresentado:\n[2, 5, 1, 4, 3]\n[1, 2, 5, 4, 3]\n[1, 2, 4, 5, 3]\n[1, 2, 3, 4, 5]\nO algoritmo de ordenação implementado no código Java apresentado é o:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "Bubble Sort;"},
-          {"letra": "B", "descricao": "Selection Sort;"},
-          {"letra": "C", "descricao": "Insertion Sort;"},
-          {"letra": "D", "descricao": "Merge Sort;"},
-          {"letra": "E", "descricao": "Quick Sort."}
+          {
+            "letra": "A",
+            "descricao": "Bubble Sort;"
+          },
+          {
+            "letra": "B",
+            "descricao": "Selection Sort;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Insertion Sort;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Merge Sort;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Quick Sort."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-28",
         "numero": 28,
         "assunto": "Java e Orientação a Objetos",
-        "enunciado": "Observe as classes abaixo descritas na linguagem de programação Java.\n...\nCom base nos conceitos de orientação a objetos, é correto afirmar que:",
+        "enunciado": "Observe as classes abaixo descritas na linguagem de programação Java.\npublic class DocumentoProcesso extends Object\n{\n private String docNumero;\n private int classificacao;\n public DocumentoProcesso (String docNumero, int\nclassificacao){\n if (classificacao < 1)\n throw new IllegalArgumentException (\n \"A classificação do documento deve ser no\nmínimo 1.\");\n this.docNumero = docNumero;\n this.classificacao = classificacao;\n }\n public String getDocNumero()\n { return docNumero; }\n public int getClassificacao()\n { return classificacao; }\n public void setDocNumero(String docNumero)\n { this.docNumero = docNumero; }\n public void setClassificacao(int classificacao)\n { this.classificacao = classificacao; }\n public int promove()\n { return classificacao + 1; }\n}\npublic class Oficio extends DocumentoProcesso\n{\n private int precedencia;\n public Oficio (String docNumero, int classificacao,\nint precedencia)\n { super(docNumero,classificacao);\n this.precedencia = precedencia; }\n public int getPrecedencia()\n { return precedencia; }\n public void setPrecedencia(int precedencia)\n { this.precedencia = precedencia; }\n @Override\n public int promove()\n { return precedencia + 1; }\n}\nCom base nos conceitos de orientação a objetos, é correto afirmar que:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "os atributos private de DocumentoProcesso são acessíveis por Oficio;"},
-          {"letra": "B", "descricao": "a anotação @Override indica que o método promove() é abstrato e polimórfico;"},
-          {"letra": "C", "descricao": "a classe Oficio representa uma herança múltipla das classes DocumentoProcesso e Object;"},
-          {"letra": "D", "descricao": "a classe Oficio é composta pela classe DocumentoProcesso, permitindo que uma instância da classe Oficio faça referências a instâncias da classe DocumentoProcesso;"},
-          {"letra": "E", "descricao": "os métodos getDocNumero() e setDocNumero() da classe DocumentoProcesso encapsulam o atributo docNumero e asseguram que os objetos da classe mantenham estados consistentes"}
+          {
+            "letra": "A",
+            "descricao": "os atributos private de DocumentoProcesso são acessíveis por Oficio;"
+          },
+          {
+            "letra": "B",
+            "descricao": "a anotação @Override indica que o método promove() é abstrato e polimórfico;"
+          },
+          {
+            "letra": "C",
+            "descricao": "a classe Oficio representa uma herança múltipla das classes DocumentoProcesso e Object;"
+          },
+          {
+            "letra": "D",
+            "descricao": "a classe Oficio é composta pela classe DocumentoProcesso, permitindo que uma instância da classe Oficio faça referências a instâncias da classe DocumentoProcesso;"
+          },
+          {
+            "letra": "E",
+            "descricao": "os métodos getDocNumero() e setDocNumero() da classe DocumentoProcesso encapsulam o atributo docNumero e asseguram que os objetos da classe mantenham estados consistentes"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-29",
         "numero": 29,
         "assunto": "OWASP Top 10",
-        "enunciado": "PedidosSemEstresse é uma aplicação Web...\nCom base no OWASP Top Ten, a vulnerabilidade explorada por João é da categoria:",
+        "enunciado": "PedidosSemEstresse é uma aplicação Web destinada a digitalizar o processo de pedidos de serviços de um órgão da administração pública. A interface de PedidosSemEstresse utilizada pelos usuários faz chamadas a uma API RESTful e não utiliza facilidades de login único (single sign-on – SSO). Recentemente, o usuário interno João utilizou suas próprias credenciais com privilégios somente de execução de métodos GET para explorar vulnerabilidades e teve acesso direto a API RESTful. Assim, João fez chamadas a métodos POST com sucesso.\nCom base no OWASP Top Ten, a vulnerabilidade explorada por João é da categoria:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "Injection;"},
-          {"letra": "B", "descricao": "Broken Access Control;"},
-          {"letra": "C", "descricao": "Software and Data Integrity Failures;"},
-          {"letra": "D", "descricao": "Vulnerable and Outdated Components;"},
-          {"letra": "E", "descricao": "Identification and Authentication Failures."}
+          {
+            "letra": "A",
+            "descricao": "Injection;"
+          },
+          {
+            "letra": "B",
+            "descricao": "Broken Access Control;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Software and Data Integrity Failures;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Vulnerable and Outdated Components;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Identification and Authentication Failures."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-30",
         "numero": 30,
         "assunto": "UI/UX Design",
-        "enunciado": "Em User Interface (UI), Formulário é um grupo de controles de entrada...\nO uso de Placeholders pode proporcionar mais clareza no design pois eles:",
+        "enunciado": "Em User Interface (UI), Formulário é um grupo de controles de entrada relacionados que permite que os usuários forneçam dados ou configurem opções. O Input está entre os componentes de entrada de dados mais utilizados e pode fazer uso de Placeholders.\nO uso de Placeholders pode proporcionar mais clareza no design pois eles:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "agrupam elementos em formulários;"},
-          {"letra": "B", "descricao": "dispensam a utilização de máscaras;"},
-          {"letra": "C", "descricao": "geram rótulos dinâmicos tais como Legends;"},
-          {"letra": "D", "descricao": "são acionáveis pelos usuários em caso de dúvidas;"},
-          {"letra": "E", "descricao": "fornecem dicas e exemplos sobre o dado correto a ser inserido."}
+          {
+            "letra": "A",
+            "descricao": "agrupam elementos em formulários;"
+          },
+          {
+            "letra": "B",
+            "descricao": "dispensam a utilização de máscaras;"
+          },
+          {
+            "letra": "C",
+            "descricao": "geram rótulos dinâmicos tais como Legends;"
+          },
+          {
+            "letra": "D",
+            "descricao": "são acionáveis pelos usuários em caso de dúvidas;"
+          },
+          {
+            "letra": "E",
+            "descricao": "fornecem dicas e exemplos sobre o dado correto a ser inserido."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-31",
         "numero": 31,
         "assunto": "CI/CD e GitLab",
-        "enunciado": "O analista Mateus configurou um pipeline CI/CD...\nPara aplicar essa condição ao pipeline de TJApp, Mateus precisou modificar o arquivo .gitlab-ci.yml na raiz de TJAppRepo, adicionando uma regra na seção:",
+        "enunciado": "O analista Mateus configurou um pipeline CI/CD para o projeto TJApp no GitLab. O repositório de TJApp denomina-se TJAppRepo. Mateus precisou controlar o comportamento do pipeline de TJApp condicionando o início de sua execução aos eventos de push de tags para o TJAppRepo.\nPara aplicar essa condição ao pipeline de TJApp, Mateus precisou modificar o arquivo .gitlab-ci.yml na raiz de TJAppRepo, adicionando uma regra na seção:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "default;"},
-          {"letra": "B", "descricao": "include;"},
-          {"letra": "C", "descricao": "stages;"},
-          {"letra": "D", "descricao": "variables;"},
-          {"letra": "E", "descricao": "workflow"}
+          {
+            "letra": "A",
+            "descricao": "default;"
+          },
+          {
+            "letra": "B",
+            "descricao": "include;"
+          },
+          {
+            "letra": "C",
+            "descricao": "stages;"
+          },
+          {
+            "letra": "D",
+            "descricao": "variables;"
+          },
+          {
+            "letra": "E",
+            "descricao": "workflow"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-32",
         "numero": 32,
         "assunto": "Metodologia Lean",
-        "enunciado": "Uma equipe de analista de sistemas está desenvolvendo o software ProgramaTJ aplicando a metodologia Lean...\nEssa decisão da equipe remete, de forma direta, ao princípio da metodologia Lean para o desenvolvimento de software de:",
+        "enunciado": "Uma equipe de analista de sistemas está desenvolvendo o software ProgramaTJ aplicando a metodologia Lean. A equipe decidiu implementar apenas as funcionalidades formalmente requisitadas pelo cliente, evitando adicionar qualquer funcionalidade extra à ProgramaTJ por conta própria.\nEssa decisão da equipe remete, de forma direta, ao princípio da metodologia Lean para o desenvolvimento de software de:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "otimização do todo;"},
-          {"letra": "B", "descricao": "adiar comprometimento;"},
-          {"letra": "C", "descricao": "eliminação de desperdícios;"},
-          {"letra": "D", "descricao": "respeitar as pessoas;"},
-          {"letra": "E", "descricao": "criação de conhecimento."}
+          {
+            "letra": "A",
+            "descricao": "otimização do todo;"
+          },
+          {
+            "letra": "B",
+            "descricao": "adiar comprometimento;"
+          },
+          {
+            "letra": "C",
+            "descricao": "eliminação de desperdícios;"
+          },
+          {
+            "letra": "D",
+            "descricao": "respeitar as pessoas;"
+          },
+          {
+            "letra": "E",
+            "descricao": "criação de conhecimento."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-33",
         "numero": 33,
         "assunto": "DevSecOps",
-        "enunciado": "A equipe de analista de sistemas Alfa aplica o DevSecOps ativamente...\nTodos os membros da equipe Alfa são incentivados a se preocuparem com a segurança do software de forma proativa desde o início do processo de desenvolvimento, aplicando diretamente a prática DevSecOps:",
+        "enunciado": "A equipe de analista de sistemas Alfa aplica o DevSecOps ativamente em seu processo de desenvolvimento de software. Todos os membros da equipe Alfa são incentivados a se preocuparem com a segurança do software de forma proativa desde o início do processo de desenvolvimento, aplicando diretamente a prática DevSecOps:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "shift left;"},
-          {"letra": "B", "descricao": "rastreabilidade;"},
-          {"letra": "C", "descricao": "auditabilidade;"},
-          {"letra": "D", "descricao": "visibilidade;"},
-          {"letra": "E", "descricao": "bug bounty."}
+          {
+            "letra": "A",
+            "descricao": "shift left;"
+          },
+          {
+            "letra": "B",
+            "descricao": "rastreabilidade;"
+          },
+          {
+            "letra": "C",
+            "descricao": "auditabilidade;"
+          },
+          {
+            "letra": "D",
+            "descricao": "visibilidade;"
+          },
+          {
+            "letra": "E",
+            "descricao": "bug bounty."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-34",
         "numero": 34,
         "assunto": "Web Services (SOAP)",
-        "enunciado": "O analista de sistemas Bravo desenvolveu o webservice TJService...\nOs mecanismos de proteção de mensagens SOAP baseados em token que Bravo deve implementar são definidos na especificação Web Services:",
+        "enunciado": "O analista de sistemas Bravo desenvolveu o webservice TJService para o TJDFT sem mecanismos de controle de segurança. A comunicação de TJService ocorre conforme especificações do protocolo SOAP (Simple Object Access Protocol). A fim de proteger a troca de mensagens de TJService, Bravo foi orientado pelo TJDFT a implementar o suporte à autenticação baseada em token.\nOs mecanismos de proteção de mensagens SOAP baseados em token que Bravo deve implementar são definidos na especificação Web Services:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "Dynamic Discovery;"},
-          {"letra": "B", "descricao": "Addressing;"},
-          {"letra": "C", "descricao": "Reliable Messaging;"},
-          {"letra": "D", "descricao": "Security;"},
-          {"letra": "E", "descricao": "Make Connection."}
+          {
+            "letra": "A",
+            "descricao": "Dynamic Discovery;"
+          },
+          {
+            "letra": "B",
+            "descricao": "Addressing;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Reliable Messaging;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Security;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Make Connection."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-35",
         "numero": 35,
         "assunto": "Arquitetura REST",
-        "enunciado": "O analista de sistemas Pedro desenvolveu o webservice RService aplicando o estilo de arquitetura REST...\nPara habilitar a independência no desenvolvimento de aplicações clientes com o uso de representações em mensagens autodescritivas, Pedro aplicou em RService o princípio REST:",
+        "enunciado": "O analista de sistemas Pedro desenvolveu o webservice RService aplicando o estilo de arquitetura REST (Representational State Transfer). As aplicações clientes que utilizam o RService são desenvolvidas de forma desacoplada e dissociada de RService e manipulam os recursos de RService através de representações transferidas em mensagens autodescritivas.\nPara habilitar a independência no desenvolvimento de aplicações clientes com o uso de representações em mensagens autodescritivas, Pedro aplicou em RService o princípio REST:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "arquitetura cliente-servidor;"},
-          {"letra": "B", "descricao": "código sob demanda;"},
-          {"letra": "C", "descricao": "interface uniforme;"},
-          {"letra": "D", "descricao": "sistema em camadas;"},
-          {"letra": "E", "descricao": "capacidade de cache"}
+          {
+            "letra": "A",
+            "descricao": "arquitetura cliente-servidor;"
+          },
+          {
+            "letra": "B",
+            "descricao": "código sob demanda;"
+          },
+          {
+            "letra": "C",
+            "descricao": "interface uniforme;"
+          },
+          {
+            "letra": "D",
+            "descricao": "sistema em camadas;"
+          },
+          {
+            "letra": "E",
+            "descricao": "capacidade de cache"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-36",
         "numero": 36,
         "assunto": "Teste de Software",
-        "enunciado": "A analista Ester implementou um teste automatizado de nome ETest para o software TJApp...\nPortanto, o ETest implementado por Ester é do tipo:",
+        "enunciado": "A analista Ester implementou um teste automatizado de nome ETest para o software TJApp. O ETest avalia se TJApp é capaz de executar seu fluxo de execução principal de forma completa, em um ambiente muito semelhante ao do usuário final.\nPortanto, o ETest implementado por Ester é do tipo:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "regressão visual;"},
-          {"letra": "B", "descricao": "unitário;"},
-          {"letra": "C", "descricao": "desempenho;"},
-          {"letra": "D", "descricao": "ponta a ponta;"},
-          {"letra": "E", "descricao": "exploratório."}
+          {
+            "letra": "A",
+            "descricao": "regressão visual;"
+          },
+          {
+            "letra": "B",
+            "descricao": "unitário;"
+          },
+          {
+            "letra": "C",
+            "descricao": "desempenho;"
+          },
+          {
+            "letra": "D",
+            "descricao": "ponta a ponta;"
+          },
+          {
+            "letra": "E",
+            "descricao": "exploratório."
+          }
         ]
       },
       {
@@ -558,39 +1098,84 @@
         "enunciado": "Com relação à tabela TURFE, descrita anteriormente, o comando SQL que exibe, para cada páreo, somente o cavalo vencedor com o respectivo tempo é:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo < TURFE.tempo)"},
-          {"letra": "B", "descricao": "select pareo, cavalo, tempo from TURFE where exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo > TURFE.tempo)"},
-          {"letra": "C", "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo <> TURFE.pareo and t.tempo = TURFE.tempo)"},
-          {"letra": "D", "descricao": "select pareo, cavalo, tempo from TURFE where exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo < TURFE.tempo)"},
-          {"letra": "E", "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo <> TURFE.tempo)"}
+          {
+            "letra": "A",
+            "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo < TURFE.tempo)"
+          },
+          {
+            "letra": "B",
+            "descricao": "select pareo, cavalo, tempo from TURFE where exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo > TURFE.tempo)"
+          },
+          {
+            "letra": "C",
+            "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo <> TURFE.pareo and t.tempo = TURFE.tempo)"
+          },
+          {
+            "letra": "D",
+            "descricao": "select pareo, cavalo, tempo from TURFE where exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo < TURFE.tempo)"
+          },
+          {
+            "letra": "E",
+            "descricao": "select pareo, cavalo, tempo from TURFE where not exists (select * from TURFE t where t.pareo = TURFE.pareo and t.tempo <> TURFE.tempo)"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-38",
         "numero": 38,
         "assunto": "SQL",
-        "enunciado": "Com relação à tabela TURFE, descrita anteriormente, analise o comando SQL a seguir.\n...\nA execução do comando acima produz, somente, todos os cavalos que, em suas corridas:",
+        "enunciado": "Com relação à tabela TURFE, descrita anteriormente, analise o comando SQL a seguir.\nselect distinct cavalo\nfrom TURFE t1\nwhere not exists\n (select * from TURFE t2, TURFE t3\n where t2.cavalo = t1.cavalo\n and t3.pareo = t2.pareo\nand t3.tempo > t2.tempo)\nA execução do comando acima produz, somente, todos os cavalos que, em suas corridas:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "nunca chegaram em último lugar;"},
-          {"letra": "B", "descricao": "nunca venceram e nunca chegaram em último lugar;"},
-          {"letra": "C", "descricao": "nunca venceram;"},
-          {"letra": "D", "descricao": "sempre chegaram em último lugar;"},
-          {"letra": "E", "descricao": "sempre venceram."}
+          {
+            "letra": "A",
+            "descricao": "nunca chegaram em último lugar;"
+          },
+          {
+            "letra": "B",
+            "descricao": "nunca venceram e nunca chegaram em último lugar;"
+          },
+          {
+            "letra": "C",
+            "descricao": "nunca venceram;"
+          },
+          {
+            "letra": "D",
+            "descricao": "sempre chegaram em último lugar;"
+          },
+          {
+            "letra": "E",
+            "descricao": "sempre venceram."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-39",
         "numero": 39,
         "assunto": "SQL",
-        "enunciado": "Com relação à tabela TURFE, descrita anteriormente, analise o comando SQL a seguir.\n...\nO número de linhas do resultado produzido pela execução do comando acima, excetuada a linha de títulos, é:",
+        "enunciado": "Com relação à tabela TURFE, descrita anteriormente, analise o comando SQL a seguir.\nselect\n cavalo,\n (select avg(tempo)\n from TURFE t\n where t.cavalo = TURFE.cavalo) media\nfrom TURFE\nO número de linhas do resultado produzido pela execução do comando acima, excetuada a linha de títulos, é:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "3;"},
-          {"letra": "B", "descricao": "6;"},
-          {"letra": "C", "descricao": "9;"},
-          {"letra": "D", "descricao": "11;"},
-          {"letra": "E", "descricao": "16."}
+          {
+            "letra": "A",
+            "descricao": "3;"
+          },
+          {
+            "letra": "B",
+            "descricao": "6;"
+          },
+          {
+            "letra": "C",
+            "descricao": "9;"
+          },
+          {
+            "letra": "D",
+            "descricao": "11;"
+          },
+          {
+            "letra": "E",
+            "descricao": "16."
+          }
         ]
       },
       {
@@ -600,11 +1185,26 @@
         "enunciado": "Na página web que Maria está desenvolvendo, há um botão que, quando é clicado, exibe data e hora correntes.\nO código que implementa essa característica corretamente é:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "<button id=\"xpto\" onclick= get(\"xpto\").innerHTML=Date()\">…</button>"},
-          {"letra": "B", "descricao": "<button onclick=\"button.innerHTML=Date()\">…</button>"},
-          {"letra": "C", "descricao": "<button onclick=\"this.innerHTML=Date()\">…</button>"},
-          {"letra": "D", "descricao": "<button onclick=exhibit Date()>…</button>"},
-          {"letra": "E", "descricao": "<button onclick=\"function() return Date()\">…</button>"}
+          {
+            "letra": "A",
+            "descricao": "<button id=\"xpto\" onclick= get(\"xpto\").innerHTML=Date()\">…</button>"
+          },
+          {
+            "letra": "B",
+            "descricao": "<button onclick=\"button.innerHTML=Date()\">…</button>"
+          },
+          {
+            "letra": "C",
+            "descricao": "<button onclick=\"this.innerHTML=Date()\">…</button>"
+          },
+          {
+            "letra": "D",
+            "descricao": "<button onclick=exhibit Date()>…</button>"
+          },
+          {
+            "letra": "E",
+            "descricao": "<button onclick=\"function() return Date()\">…</button>"
+          }
         ]
       },
       {
@@ -614,67 +1214,142 @@
         "enunciado": "No contexto do JavaScript, analise as afirmativas a seguir a respeito do comportamento do JS de mover declarações para o top (em inglês, Hoisting).\nI. Variáveis declaradas por meio de var podem ser utilizadas antes de declaradas.\nII. Variáveis declaradas com let e const são movidas para o topo do bloco somente quando inicializadas na declaração.\nIII. Usar uma constante (const) antes de declarada gera um erro de sintaxe.\nEstá correto o que se afirma em:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "somente I;"},
-          {"letra": "B", "descricao": "somente I e II;"},
-          {"letra": "C", "descricao": "somente I e III;"},
-          {"letra": "D", "descricao": "somente II e III;"},
-          {"letra": "E", "descricao": "I, II e III."}
+          {
+            "letra": "A",
+            "descricao": "somente I;"
+          },
+          {
+            "letra": "B",
+            "descricao": "somente I e II;"
+          },
+          {
+            "letra": "C",
+            "descricao": "somente I e III;"
+          },
+          {
+            "letra": "D",
+            "descricao": "somente II e III;"
+          },
+          {
+            "letra": "E",
+            "descricao": "I, II e III."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-42",
         "numero": 42,
         "assunto": "Python (JSON)",
-        "enunciado": "No contexto do Python 3.9, analise o trecho a seguir.\n...\nDado que “\\” funciona como escape character, o resultado exibido pela execução desse trecho é:",
+        "enunciado": "No contexto do Python 3.9, analise o trecho a seguir.\ns1 = \"{\\\"nome\\\": \\\"Paulo\\\", \\\"cep\\\": \\\"99999-999\\\"}\"\ns2 = \"[\\\"um\\\", \\\"dois\\\"]\"\ns3 = \"true\"\ns4 = \"null\"\nprint(json.loads(s1))\nprint(json.loads(s2))\nprint(json.loads(s3))\nprint(json.loads(s4))\nDado que “\\” funciona como escape character, o resultado exibido pela execução desse trecho é:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "{'nome': 'Paulo', 'cep': '99999-999'}\n['um', 'dois']\nTrue\nNone"},
-          {"letra": "B", "descricao": "{'nome': 'Paulo', 'cep': '99999-999'}\n('um', 'dois')\ntrue\nNull"},
-          {"letra": "C", "descricao": "{nome: 'Paulo', cep: '99999-999'}\n('um', 'dois')\ntrue\nNone"},
-          {"letra": "D", "descricao": "{nome: 'Paulo', cep: '99999-999'}\n['um', 'dois']\nTrue\nNone"},
-          {"letra": "E", "descricao": "{nome: 'Paulo', cep: '99999-999'}\n['um', 'dois']\ntrue\nNull"}
+          {
+            "letra": "A",
+            "descricao": "{'nome': 'Paulo', 'cep': '99999-999'}\n['um', 'dois']\nTrue\nNone"
+          },
+          {
+            "letra": "B",
+            "descricao": "{'nome': 'Paulo', 'cep': '99999-999'}\n('um', 'dois')\ntrue\nNull"
+          },
+          {
+            "letra": "C",
+            "descricao": "{nome: 'Paulo', cep: '99999-999'}\n('um', 'dois')\ntrue\nNone"
+          },
+          {
+            "letra": "D",
+            "descricao": "{nome: 'Paulo', cep: '99999-999'}\n['um', 'dois']\nTrue\nNone"
+          },
+          {
+            "letra": "E",
+            "descricao": "{nome: 'Paulo', cep: '99999-999'}\n['um', 'dois']\ntrue\nNull"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-43",
         "numero": 43,
         "assunto": "Python (Orientação a Objetos)",
-        "enunciado": "Analise o código Python 3.9 a seguir.\n...\nPara que a execução desse código exiba\naltura = 12\nlargura = 20\no trecho tracejado na segunda linha deve ser substituído por:",
+        "enunciado": "Analise o código Python 3.9 a seguir.\nclass Teste:\n def ----------\n self.altura = xaltura\n self.largura = xlargura\n def dimensoes(self):\n print(\"altura = \" + str(self.altura) + \"\\n\" \\\n + \"largura = \" + str(self.largura))\nx = Teste(12, 20)\nx.dimensoes()\nPara que a execução desse código exiba\naltura = 12\nlargura = 20\no trecho tracejado na segunda linha deve ser substituído por:",
         "gabarito": "ANULADA",
         "alternativas": [
-          {"letra": "A", "descricao": "__init__(self, xaltura, xlargura):"},
-          {"letra": "B", "descricao": "__init__(xaltura, xlargura):"},
-          {"letra": "C", "descricao": "init (xaltura, xlargura):"},
-          {"letra": "D", "descricao": "new (self, args[xaltura, xlargura]):"},
-          {"letra": "E", "descricao": "new (self, xaltura, xlargura):"}
+          {
+            "letra": "A",
+            "descricao": "__init__(self, xaltura, xlargura):"
+          },
+          {
+            "letra": "B",
+            "descricao": "__init__(xaltura, xlargura):"
+          },
+          {
+            "letra": "C",
+            "descricao": "init (xaltura, xlargura):"
+          },
+          {
+            "letra": "D",
+            "descricao": "new (self, args[xaltura, xlargura]):"
+          },
+          {
+            "letra": "E",
+            "descricao": "new (self, xaltura, xlargura):"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-44",
         "numero": 44,
         "assunto": "PHP",
-        "enunciado": "Analise o código PHP a seguir.\n...\nDado que o símbolo  não faz parte do código PHP e deve ser substituído, o substituto para a sintaxe correta desse código é:",
+        "enunciado": "Analise o código PHP a seguir.\n<?php\n$ligacao = new mysqli(\"localhost\",\"ms\",\"392\",\"BD\");\n$sql = \"SELECT c1, c2 FROM TABELA ORDER BY c2\";\nif ($retorno = $ligacaoquery($sql)) {\n while ($linha = $retornofetch_row()) {\n printf (\"%s (%s)\\n\", $linha[0], $linha[1]);\n }\n $retornofree_result();\n}\n$ligacaoclose();\n?>\nDado que o símbolo  não faz parte do código PHP e deve ser substituído, o substituto para a sintaxe correta desse código é:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "."},
-          {"letra": "B", "descricao": "|"},
-          {"letra": "C", "descricao": ">>"},
-          {"letra": "D", "descricao": "->"},
-          {"letra": "E", "descricao": "<<"}
+          {
+            "letra": "A",
+            "descricao": "."
+          },
+          {
+            "letra": "B",
+            "descricao": "|"
+          },
+          {
+            "letra": "C",
+            "descricao": ">>"
+          },
+          {
+            "letra": "D",
+            "descricao": "->"
+          },
+          {
+            "letra": "E",
+            "descricao": "<<"
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-45",
         "numero": 45,
         "assunto": "PHP (Funções)",
-        "enunciado": "Analise o código PHP exibido a seguir.\n...\nOs efeitos estão corretamente descritos nos casos:",
+        "enunciado": "Analise o código PHP exibido a seguir.\n<?php declare(strict_types=1);\nfunction fun(int $a, int $b) : int {\n if ($b == 0) {return $a;}\n else {return fun($b, $a % $b);}\n}\n----------;\n?>\nNesse contexto, considere o quadro a seguir, que mostra os possíveis efeitos na execução do código acima quando o trecho pontilhado é substituído por cada um dos trechos substitutos.\nCaso I: echo fun(20,690) | O valor 10 é exibido.\nCaso II: echo fun(13,17) | O valor 1 é exibido.\nCaso III: echo fun(20.5,40) | O valor 20 é exibido.\nOs efeitos estão corretamente descritos nos casos:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "somente I;"},
-          {"letra": "B", "descricao": "somente I e II;"},
-          {"letra": "C", "descricao": "somente I e III;"},
-          {"letra": "D", "descricao": "somente II e III;"},
-          {"letra": "E", "descricao": "I, II e III."}
+          {
+            "letra": "A",
+            "descricao": "somente I;"
+          },
+          {
+            "letra": "B",
+            "descricao": "somente I e II;"
+          },
+          {
+            "letra": "C",
+            "descricao": "somente I e III;"
+          },
+          {
+            "letra": "D",
+            "descricao": "somente II e III;"
+          },
+          {
+            "letra": "E",
+            "descricao": "I, II e III."
+          }
         ]
       },
       {
@@ -684,25 +1359,55 @@
         "enunciado": "No contexto do MySQL 8.x, analise as afirmativas a seguir a respeito da utilização de índices do tipo FULLTEXT.\nI. Índices FULLTEXT podem ser aplicados somente para tabelas InnoDB e MyISAM.\nII. Consultas baseadas em índices FULLTEXT devem usar a sintaxe SEARCH(col1, col2, ...) FOR(expressão [modificador]).\nIII. O comando ALTER TABLE não pode ser utilizado para a criação de índices FULLTEXT.\nEstá correto somente o que se afirma em:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "I;"},
-          {"letra": "B", "descricao": "II;"},
-          {"letra": "C", "descricao": "I e II;"},
-          {"letra": "D", "descricao": "I e III;"},
-          {"letra": "E", "descricao": "II e III."}
+          {
+            "letra": "A",
+            "descricao": "I;"
+          },
+          {
+            "letra": "B",
+            "descricao": "II;"
+          },
+          {
+            "letra": "C",
+            "descricao": "I e II;"
+          },
+          {
+            "letra": "D",
+            "descricao": "I e III;"
+          },
+          {
+            "letra": "E",
+            "descricao": "II e III."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-47",
         "numero": 47,
         "assunto": "Oracle (Tabelas Temporárias)",
-        "enunciado": "No contexto do Oracle, analise o comando a seguir e as afirmativas a respeito das consequências desse mesmo comando.\n...\nEstá correto somente o que se afirma em:",
+        "enunciado": "No contexto do Oracle, analise o comando a seguir e as afirmativas a respeito das consequências desse mesmo comando.\n create global temporary table temp\n ( a int not null primary key,\n b varchar(20) not null );\nI. Dados introduzidos numa sessão (em inglês, session) são removidos no fim da sessão.\nII. Dados inseridos numa sessão podem ser acessados somente pela própria sessão.\nIII. Ao término de uma transação por meio de um comando commit, os dados são automaticamente removidos da tabela.\nEstá correto somente o que se afirma em:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "I;"},
-          {"letra": "B", "descricao": "II;"},
-          {"letra": "C", "descricao": "I e II;"},
-          {"letra": "D", "descricao": "I e III;"},
-          {"letra": "E", "descricao": "II e III."}
+          {
+            "letra": "A",
+            "descricao": "I;"
+          },
+          {
+            "letra": "B",
+            "descricao": "II;"
+          },
+          {
+            "letra": "C",
+            "descricao": "I e II;"
+          },
+          {
+            "letra": "D",
+            "descricao": "I e III;"
+          },
+          {
+            "letra": "E",
+            "descricao": "II e III."
+          }
         ]
       },
       {
@@ -712,25 +1417,55 @@
         "enunciado": "No SQL Server 19, o comando de criação de restrições de chaves estrangeiras (em inglês, foreign key constraints) oferece as cláusulas ON DELETE e ON UPDATE, cujo conjunto de opções permitidas é:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "CASCADE, NO ACTION, RAISE ERROR e SET NULL;"},
-          {"letra": "B", "descricao": "CASCADE, NO ACTION, RESTRICT e SET NULL;"},
-          {"letra": "C", "descricao": "CASCADE, NO ACTION, SET DEFAULT e SET NULL;"},
-          {"letra": "D", "descricao": "NO ACTION, RAISE ERROR, SET DEFAULT e SET NULL;"},
-          {"letra": "E", "descricao": "RESTRICT, SET DEFAULT e SET NULL."}
+          {
+            "letra": "A",
+            "descricao": "CASCADE, NO ACTION, RAISE ERROR e SET NULL;"
+          },
+          {
+            "letra": "B",
+            "descricao": "CASCADE, NO ACTION, RESTRICT e SET NULL;"
+          },
+          {
+            "letra": "C",
+            "descricao": "CASCADE, NO ACTION, SET DEFAULT e SET NULL;"
+          },
+          {
+            "letra": "D",
+            "descricao": "NO ACTION, RAISE ERROR, SET DEFAULT e SET NULL;"
+          },
+          {
+            "letra": "E",
+            "descricao": "RESTRICT, SET DEFAULT e SET NULL."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-49",
         "numero": 49,
         "assunto": "Mineração de Dados",
-        "enunciado": "Maria está explorando a seguinte tabela da base de dados de vendas do mercado HortVega:\n...\nUtilizando técnicas de Mineração de Dados, Maria encontrou a seguinte informação:\nSe um cliente compra Cacau, a probabilidade de ele comprar chia é de 50%. Cacau => Chia, suporte = 50% e confiança = 66,7%.\nPara explorar a base de dados do HortVega, Maria utilizou a técnica de Mineração de Dados:",
+        "enunciado": "Maria está explorando a seguinte tabela da base de dados de vendas do mercado HortVega:\nIDvenda ItensComprados\n1 Cacau, castanha, cogumelo, chia\n2 Cacau, chia\n3 Cacau, aveia\n4 Castanha, cogumelo, tâmara\nUtilizando técnicas de Mineração de Dados, Maria encontrou a seguinte informação:\nSe um cliente compra Cacau, a probabilidade de ele comprar chia é de 50%. Cacau => Chia, suporte = 50% e confiança = 66,7%.\nPara explorar a base de dados do HortVega, Maria utilizou a técnica de Mineração de Dados:",
         "gabarito": "C",
         "alternativas": [
-          {"letra": "A", "descricao": "normalização;"},
-          {"letra": "B", "descricao": "classificação;"},
-          {"letra": "C", "descricao": "regra de associação;"},
-          {"letra": "D", "descricao": "clusterização;"},
-          {"letra": "E", "descricao": "redução de dimensionalidade."}
+          {
+            "letra": "A",
+            "descricao": "normalização;"
+          },
+          {
+            "letra": "B",
+            "descricao": "classificação;"
+          },
+          {
+            "letra": "C",
+            "descricao": "regra de associação;"
+          },
+          {
+            "letra": "D",
+            "descricao": "clusterização;"
+          },
+          {
+            "letra": "E",
+            "descricao": "redução de dimensionalidade."
+          }
         ]
       },
       {
@@ -740,11 +1475,26 @@
         "enunciado": "Lino precisa preparar um grande volume de dados para minerar realizando operações de limpeza, adequação de formato, exclusão de brancos e inclusão de novos atributos derivados.\nPara realizar o pré-processamento dos dados, Lino deve usar uma ferramenta do tipo:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "ETL;"},
-          {"letra": "B", "descricao": "OLAP;"},
-          {"letra": "C", "descricao": "Apriori;"},
-          {"letra": "D", "descricao": "Data Mart;"},
-          {"letra": "E", "descricao": "Data Lake."}
+          {
+            "letra": "A",
+            "descricao": "ETL;"
+          },
+          {
+            "letra": "B",
+            "descricao": "OLAP;"
+          },
+          {
+            "letra": "C",
+            "descricao": "Apriori;"
+          },
+          {
+            "letra": "D",
+            "descricao": "Data Mart;"
+          },
+          {
+            "letra": "E",
+            "descricao": "Data Lake."
+          }
         ]
       },
       {
@@ -754,11 +1504,26 @@
         "enunciado": "O analista de sistemas Lucas definiu uma nova política para o ciclo de vida de índices, denominada EspacoPolicy, no Elasticsearch. A EspacoPolicy, quando aplicada a um índice B, deve disparar rollover automático de B para um novo índice quando B atingir determinado nível de ocupação de espaço em disco.\nEssa condição para o rollover de um índice baseado no nível de espaço em disco ocupado foi definida em EspacoPolicy, por Lucas, para a fase do ciclo de vida de índices:",
         "gabarito": "A",
         "alternativas": [
-          {"letra": "A", "descricao": "hot;"},
-          {"letra": "B", "descricao": "warm;"},
-          {"letra": "C", "descricao": "cold;"},
-          {"letra": "D", "descricao": "frozen;"},
-          {"letra": "E", "descricao": "delete."}
+          {
+            "letra": "A",
+            "descricao": "hot;"
+          },
+          {
+            "letra": "B",
+            "descricao": "warm;"
+          },
+          {
+            "letra": "C",
+            "descricao": "cold;"
+          },
+          {
+            "letra": "D",
+            "descricao": "frozen;"
+          },
+          {
+            "letra": "E",
+            "descricao": "delete."
+          }
         ]
       },
       {
@@ -768,39 +1533,84 @@
         "enunciado": "A equipe de analistas de sistemas do TJDFT desenvolveu o Operator COperator para o servidor OpenShift OSServer do Tribunal a fim de automatizar o gerenciamento da aplicação Kubernetes AppK.\nPara implantar o COperator no formato Bundle através do OLM (Operator Lifecycle Manager) do OSServer, a equipe precisou definir os metadados referentes a nome e mantenedor do COperator no seu respectivo:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "install plan;"},
-          {"letra": "B", "descricao": "cluster service version;"},
-          {"letra": "C", "descricao": "registry;"},
-          {"letra": "D", "descricao": "operator groups;"},
-          {"letra": "E", "descricao": "operator conditions."}
+          {
+            "letra": "A",
+            "descricao": "install plan;"
+          },
+          {
+            "letra": "B",
+            "descricao": "cluster service version;"
+          },
+          {
+            "letra": "C",
+            "descricao": "registry;"
+          },
+          {
+            "letra": "D",
+            "descricao": "operator groups;"
+          },
+          {
+            "letra": "E",
+            "descricao": "operator conditions."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-53",
         "numero": 53,
         "assunto": "COBIT 2019",
-        "enunciado": "A equipe de desenvolvimento (ED) de um órgão da administração pública gerencia, implementa, entrega e faz manutenção de novas soluções de software...\nSendo assim, a prática do objetivo de governança e gestão do Framework COBIT ® 2019 utilizada pela ED é o:",
+        "enunciado": "A equipe de desenvolvimento (ED) de um órgão da administração pública gerencia, implementa, entrega e faz manutenção de novas soluções de software para uso dos diversos setores do órgão. A ED, alinhada ao Framework COBIT ® 2019, definiu e segue um acordo de nível de serviço específico para atender demandas de correções e de melhorias das soluções de software entregues.\nSendo assim, a prática do objetivo de governança e gestão do Framework COBIT ® 2019 utilizada pela ED é o:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "APO03 - Arquitetura corporativa gerenciada (Managed Enterprise Architecture);"},
-          {"letra": "B", "descricao": "APO04 - Inovação gerenciada (Managed Innovation);"},
-          {"letra": "C", "descricao": "APO05 - Portfólio gerenciado (Managed Portfolio);"},
-          {"letra": "D", "descricao": "APO08 –Relacionamentos gerenciados(Managed Relationships);"},
-          {"letra": "E", "descricao": "APO09 - Contratos de serviços gerenciados (Managed Service Agreements)."}
+          {
+            "letra": "A",
+            "descricao": "APO03 - Arquitetura corporativa gerenciada (Managed Enterprise Architecture);"
+          },
+          {
+            "letra": "B",
+            "descricao": "APO04 - Inovação gerenciada (Managed Innovation);"
+          },
+          {
+            "letra": "C",
+            "descricao": "APO05 - Portfólio gerenciado (Managed Portfolio);"
+          },
+          {
+            "letra": "D",
+            "descricao": "APO08 –Relacionamentos gerenciados(Managed Relationships);"
+          },
+          {
+            "letra": "E",
+            "descricao": "APO09 - Contratos de serviços gerenciados (Managed Service Agreements)."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-54",
         "numero": 54,
         "assunto": "Scrum",
-        "enunciado": "Uma equipe de desenvolvimento de sistemas de software (EDSS) está trabalhando no desenvolvimento de uma nova aplicação Web utilizando práticas ágeis alinhadas com o Scrum...\nSabendo-se que a EDSS está no meio do andamento de uma Sprint de 4 semanas cujo Sprint Goal não tem relação direta com as funcionalidades entregues, para atender à solicitação do Product Owner, a EDSS deve:",
+        "enunciado": "Uma equipe de desenvolvimento de sistemas de software (EDSS) está trabalhando no desenvolvimento de uma nova aplicação Web utilizando práticas ágeis alinhadas com o Scrum. Algumas funcionalidades da aplicação Web já foram disponibilizadas aos clientes, porém um dos Product Owners solicitou mudanças em algumas delas.\nSabendo-se que a EDSS está no meio do andamento de uma Sprint de 4 semanas cujo Sprint Goal não tem relação direta com as funcionalidades entregues, para atender à solicitação do Product Owner, a EDSS deve:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "alterar o prazo planejado para desenvolvimento da Sprint de modo a adicionar a alteração solicitada;"},
-          {"letra": "B", "descricao": "realizar uma Sprint Retrospective para decidir quando adicionar a alteração solicitada;"},
-          {"letra": "C", "descricao": "executar uma Sprint Review para determinar as adaptações para adicionar a alteração solicitada;"},
-          {"letra": "D", "descricao": "manter o prazo planejado para desenvolvimento da Sprint, removendo um dos itens do Sprint Backlog para adicionar a alteração solicitada;"},
-          {"letra": "E", "descricao": "manter o prazo planejado para desenvolvimento da Sprint, adicionando a alteração solicitada no Product Backlog."}
+          {
+            "letra": "A",
+            "descricao": "alterar o prazo planejado para desenvolvimento da Sprint de modo a adicionar a alteração solicitada;"
+          },
+          {
+            "letra": "B",
+            "descricao": "realizar uma Sprint Retrospective para decidir quando adicionar a alteração solicitada;"
+          },
+          {
+            "letra": "C",
+            "descricao": "executar uma Sprint Review para determinar as adaptações para adicionar a alteração solicitada;"
+          },
+          {
+            "letra": "D",
+            "descricao": "manter o prazo planejado para desenvolvimento da Sprint, removendo um dos itens do Sprint Backlog para adicionar a alteração solicitada;"
+          },
+          {
+            "letra": "E",
+            "descricao": "manter o prazo planejado para desenvolvimento da Sprint, adicionando a alteração solicitada no Product Backlog."
+          }
         ]
       },
       {
@@ -810,11 +1620,26 @@
         "enunciado": "O departamento de segurança da informação do TJDFT vinha percebendo que suas mensagens cifradas não eram computacionalmente seguras, por isso resolveram alterar o modo de operação do algoritmo utilizado para o modo counter (CTR).\nPara melhorar os níveis de segurança no trâmite das mensagens, as características do CTR que devem ser selecionadas são:",
         "gabarito": "ANULADA",
         "alternativas": [
-          {"letra": "A", "descricao": "a não utilização do preenchimento, operação em tempo real, texto cifrado com mesmo tamanho do texto em claro, e cifra e decifra com o mesmo algoritmo;"},
-          {"letra": "B", "descricao": "algoritmo de cifração e decifração diferentes, paralelismo de múltiplos blocos, trocar as chaves com segurança;"},
-          {"letra": "C", "descricao": "disponibilidade de um valor de nonce, não utilização de preenchimento, paralelismo de múltiplos blocos e pré-processamento de dados;"},
-          {"letra": "D", "descricao": "cifração e decifração com o mesmo algoritmo, um valor inicial de nonce disponível, a saída da encriptação em um bloco é entrada do próximo bloco;"},
-          {"letra": "E", "descricao": "algoritmo de cifração e decifração diferentes, o bloco seguinte depende da cifração anterior e remoção dos padrões do texto em claro."}
+          {
+            "letra": "A",
+            "descricao": "a não utilização do preenchimento, operação em tempo real, texto cifrado com mesmo tamanho do texto em claro, e cifra e decifra com o mesmo algoritmo;"
+          },
+          {
+            "letra": "B",
+            "descricao": "algoritmo de cifração e decifração diferentes, paralelismo de múltiplos blocos, trocar as chaves com segurança;"
+          },
+          {
+            "letra": "C",
+            "descricao": "disponibilidade de um valor de nonce, não utilização de preenchimento, paralelismo de múltiplos blocos e pré-processamento de dados;"
+          },
+          {
+            "letra": "D",
+            "descricao": "cifração e decifração com o mesmo algoritmo, um valor inicial de nonce disponível, a saída da encriptação em um bloco é entrada do próximo bloco;"
+          },
+          {
+            "letra": "E",
+            "descricao": "algoritmo de cifração e decifração diferentes, o bloco seguinte depende da cifração anterior e remoção dos padrões do texto em claro."
+          }
         ]
       },
       {
@@ -824,11 +1649,26 @@
         "enunciado": "Ana precisa enviar a mensagem M para Bráulio de forma sigilosa pela rede do Tribunal de Justiça atendendo aos requisitos de segurança: autenticidade, não repúdio, integridade e confidencialidade. Para isso, Ana deve enviar uma chave secreta K para Bráulio e gerar uma assinatura digital AD(M).\nConsiderando que a chave K deve ser conhecida apenas por Ana e Bráulio, após esse processo deve-se cifrar K e AD(M) com a chave:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "privada de Bráulio;"},
-          {"letra": "B", "descricao": "privada de Ana;"},
-          {"letra": "C", "descricao": "pública de Ana;"},
-          {"letra": "D", "descricao": "pública de Bráulio;"},
-          {"letra": "E", "descricao": "secreta de Ana."}
+          {
+            "letra": "A",
+            "descricao": "privada de Bráulio;"
+          },
+          {
+            "letra": "B",
+            "descricao": "privada de Ana;"
+          },
+          {
+            "letra": "C",
+            "descricao": "pública de Ana;"
+          },
+          {
+            "letra": "D",
+            "descricao": "pública de Bráulio;"
+          },
+          {
+            "letra": "E",
+            "descricao": "secreta de Ana."
+          }
         ]
       },
       {
@@ -838,11 +1678,26 @@
         "enunciado": "Durante uma auditoria externa contratada pelo Tribunal de Justiça ao departamento de segurança da informação, foram avaliados os sistemas existentes seguindo a Norma ABNT NBR ISO/IEC 27001. Durante a avaliação, houve a necessidade de prover um sistema de gerenciamento de senhas interativo e com qualidade.\nPara criar o seu sistema, o departamento de segurança deve fazer uso do objetivo de controle:",
         "gabarito": "E",
         "alternativas": [
-          {"letra": "A", "descricao": "requisitos do negócio para controle de acesso;"},
-          {"letra": "B", "descricao": "controle de acesso ao sistema e à aplicação;"},
-          {"letra": "C", "descricao": "responsabilidade pelos ativos;"},
-          {"letra": "D", "descricao": "segurança em recursos humanos;"},
-          {"letra": "E", "descricao": "gerenciamento de acesso do usuário."}
+          {
+            "letra": "A",
+            "descricao": "requisitos do negócio para controle de acesso;"
+          },
+          {
+            "letra": "B",
+            "descricao": "controle de acesso ao sistema e à aplicação;"
+          },
+          {
+            "letra": "C",
+            "descricao": "responsabilidade pelos ativos;"
+          },
+          {
+            "letra": "D",
+            "descricao": "segurança em recursos humanos;"
+          },
+          {
+            "letra": "E",
+            "descricao": "gerenciamento de acesso do usuário."
+          }
         ]
       },
       {
@@ -852,39 +1707,84 @@
         "enunciado": "O Poder Judiciário criou a Plataforma Digital do Poder Judiciário Brasileiro (PDPJ-Br) para disponibilizar soluções para uso por todos os sistemas de processo judicial eletrônico do Poder Judiciário nacional. A PDPJ-Br é disponibilizada na forma de um marketplace que pode ser hospedada em nuvem.\nO requisito a ser observado para permitir a hospedagem da PDPJ-Br em um provedor de serviços de nuvem é que a nuvem:",
         "gabarito": "D",
         "alternativas": [
-          {"letra": "A", "descricao": "seja híbrida e exclusiva para o Poder Judiciário;"},
-          {"letra": "B", "descricao": "seja híbrida, podendo ser compartilhada somente outro órgão público;"},
-          {"letra": "C", "descricao": "armazene os dados em um datacenter em território nacional;"},
-          {"letra": "D", "descricao": "transmita os dados por equipamentos em território nacional;"},
-          {"letra": "E", "descricao": "realize o backup dos dados em equipamentos do Poder Judiciário."}
+          {
+            "letra": "A",
+            "descricao": "seja híbrida e exclusiva para o Poder Judiciário;"
+          },
+          {
+            "letra": "B",
+            "descricao": "seja híbrida, podendo ser compartilhada somente outro órgão público;"
+          },
+          {
+            "letra": "C",
+            "descricao": "armazene os dados em um datacenter em território nacional;"
+          },
+          {
+            "letra": "D",
+            "descricao": "transmita os dados por equipamentos em território nacional;"
+          },
+          {
+            "letra": "E",
+            "descricao": "realize o backup dos dados em equipamentos do Poder Judiciário."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-59",
         "numero": 59,
         "assunto": "ENSEC-PJ (Resolução CNJ 396/2021)",
-        "enunciado": "A Estratégia Nacional de Segurança da Informação e Cibernética do Poder Judiciário (ENSEC-PJ) foi instituída com o objetivo de incrementar a segurança cibernética nos órgãos do Poder Judiciário...\nUm dos objetivos da ENSEC-PJ, instituída pela Resolução CNJ nº 396/2021, é:",
+        "enunciado": "A Estratégia Nacional de Segurança da Informação e Cibernética do Poder Judiciário (ENSEC-PJ) foi instituída com o objetivo de incrementar a segurança cibernética nos órgãos do Poder Judiciário, abrangendo aspectos essenciais da segurança da informação e definindo objetivos para fortalecer o espaço cibernético do Poder Judiciário, assim como divulgar ações para os órgãos em seu âmbito de atuação.\nUm dos objetivos da ENSEC-PJ, instituída pela Resolução CNJ nº 396/2021, é:",
         "gabarito": "B",
         "alternativas": [
-          {"letra": "A", "descricao": "estabelecer modelo centralizado de governança cibernética nacional;"},
-          {"letra": "B", "descricao": "permitir a manutenção e a continuidade dos serviços, ou o seu restabelecimento em menor tempo possível;"},
-          {"letra": "C", "descricao": "fortalecer as ações de governança cibernética;"},
-          {"letra": "D", "descricao": "realizar prática em gestão de incidentes e efetivar o aprimoramento contínuo do processo;"},
-          {"letra": "E", "descricao": "estabelecer rede de cooperação do Judiciário para a segurança cibernética."}
+          {
+            "letra": "A",
+            "descricao": "estabelecer modelo centralizado de governança cibernética nacional;"
+          },
+          {
+            "letra": "B",
+            "descricao": "permitir a manutenção e a continuidade dos serviços, ou o seu restabelecimento em menor tempo possível;"
+          },
+          {
+            "letra": "C",
+            "descricao": "fortalecer as ações de governança cibernética;"
+          },
+          {
+            "letra": "D",
+            "descricao": "realizar prática em gestão de incidentes e efetivar o aprimoramento contínuo do processo;"
+          },
+          {
+            "letra": "E",
+            "descricao": "estabelecer rede de cooperação do Judiciário para a segurança cibernética."
+          }
         ]
       },
       {
         "codigo": "TJDft2022-AS-CE-60",
         "numero": 60,
         "assunto": "LGPD (Lei Geral de Proteção de Dados)",
-        "enunciado": "A Lei Geral de Proteção de Dados Pessoais (LGPD) tem entre seus objetivos a proteção dos direitos fundamentais de liberdade e de privacidade da pessoa natural...\nDe acordo com o Art. 4º da LGPD, uma das exceções para o tratamento de dados pessoais é:",
+        "enunciado": "A Lei Geral de Proteção de Dados Pessoais (LGPD) tem entre seus objetivos a proteção dos direitos fundamentais de liberdade e de privacidade da pessoa natural. A LGPD define o que são dados pessoais, classificando alguns como sensíveis, além de definir responsabilidades entre os manipuladores desses dados, obrigando os órgãos públicos e empresas privadas a adequarem seus processos para operarem em conformidade com a nova Lei.\nDe acordo com o Art. 4º da LGPD, uma das exceções para o tratamento de dados pessoais é:",
         "gabarito": "ANULADA",
         "alternativas": [
-          {"letra": "A", "descricao": "que a atividade de tratamento tenha por objetivo a oferta ou o fornecimento de bens ou serviços ou o tratamento de dados de indivíduos localizados no território nacional;"},
-          {"letra": "B", "descricao": "que os dados pessoais objeto do tratamento tenham sido coletados no território nacional com o consentimento do titular;"},
-          {"letra": "C", "descricao": "que se destine à realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais;"},
-          {"letra": "D", "descricao": "que seja realizado para fins exclusivos de atividades de investigação e repressão de infrações penais;"},
-          {"letra": "E", "descricao": "que seja realizado para o exercício regular de direitos em processo judicial, administrativo ou arbitral (nos termos da Lei nº 9.307/1996)."}
+          {
+            "letra": "A",
+            "descricao": "que a atividade de tratamento tenha por objetivo a oferta ou o fornecimento de bens ou serviços ou o tratamento de dados de indivíduos localizados no território nacional;"
+          },
+          {
+            "letra": "B",
+            "descricao": "que os dados pessoais objeto do tratamento tenham sido coletados no território nacional com o consentimento do titular;"
+          },
+          {
+            "letra": "C",
+            "descricao": "que se destine à realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais;"
+          },
+          {
+            "letra": "D",
+            "descricao": "que seja realizado para fins exclusivos de atividades de investigação e repressão de infrações penais;"
+          },
+          {
+            "letra": "E",
+            "descricao": "que seja realizado para o exercício regular de direitos em processo judicial, administrativo ou arbitral (nos termos da Lei nº 9.307/1996)."
+          }
         ]
       }
     ]
