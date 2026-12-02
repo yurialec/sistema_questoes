@@ -24,8 +24,8 @@ return new class extends Migration
         // Executa o update na tabela. 
         // Substitua 'materias' pelo nome real da sua tabela (ex: 'subjects', 'disciplinas', etc.)
         DB::table('materias')
-            ->whereIn('name', $materiasAntigas)
-            ->update(['name' => 'Tecnologia da Informação']);
+            ->whereIn('nome', $materiasAntigas)
+            ->update(['nome' => 'Tecnologia da Informação']);
     }
 
     /**
