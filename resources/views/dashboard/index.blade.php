@@ -240,6 +240,40 @@
             </div>
         @endif
     </section>
+
+    <section class="sd-card mt-4" aria-labelledby="sd-subjects">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+            <div><h2 id="sd-subjects" class="sd-title">Domínio da matéria</h2><p class="sd-subtitle">Acompanhe seu desempenho por matéria.</p></div>
+            @unless($dominiosMateria->isEmpty())
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDominioMateria"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Cadastrar matéria</button>
+            @endunless
+        </div>
+        @if($dominiosMateria->isEmpty())
+            <div class="sd-empty"><p class="fw-semibold mb-1">Nenhuma matéria acompanhada</p><p class="sd-quiet mb-3">Selecione as matérias que deseja acompanhar.</p><button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalDominioMateria"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Cadastrar matéria</button></div>
+        @else
+            <div class="sd-bank-grid">
+                @foreach($dominiosMateria as $dominio)
+                    @php $porcentagemDominio = $dominio->porcentagemDominio(); $dominioPct = max(0, min(100, (float) $porcentagemDominio)); @endphp
+                    <article class="sd-bank">
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                            <h3>{{ $dominio->materia->nome }}</h3>
+                            <div class="d-flex align-items-center gap-2">
+                                <form action="{{ route('dashboard.dominio-materias.destroy', $dominio) }}" method="POST" class="m-0" onsubmit="return confirm('Tem certeza que deseja excluir o domínio desta matéria?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary sd-delete" aria-label="Excluir domínio de {{ $dominio->materia->nome }}" title="Excluir domínio"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+                                </form>
+                                <strong class="text-primary">{{ $porcentagemDominio }}%</strong>
+                            </div>
+                        </div>
+                        <div class="progress sd-progress mb-3" role="progressbar" aria-label="Domínio de {{ $dominio->materia->nome }}" aria-valuenow="{{ $dominioPct }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-primary" style="width: {{ $dominioPct }}%"></div></div>
+                        <div class="d-flex flex-wrap justify-content-between gap-2 sd-quiet"><span>Acertos: <strong style="color:var(--sd-green)">{{ $dominio->qtd_acertos }}</strong></span><span>Erros: <strong style="color:var(--sd-red)">{{ $dominio->qtd_erros }}</strong></span></div>
+                        <div class="sd-quiet mt-2">Total de questões da matéria: {{ $dominio->total_questoes_materia }}</div>
+                    </article>
+                @endforeach
+            </div>
+        @endif
+    </section>
 </div>
 
 {{-- Modal Domínio da Banca --}}
@@ -297,6 +331,63 @@
         </form>
     </div>
 </div>
+
+{{-- Modal Domínio da Matéria --}}
+<div class="modal fade" id="modalDominioMateria" tabindex="-1"
+     aria-labelledby="modalDominioMateriaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form action="{{ route('dashboard.dominio-materias.store') }}" method="POST" class="modal-content">
+            @csrf
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold" id="modalDominioMateriaLabel">
+                    Cadastrar matérias para acompanhar
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <div class="modal-body">
+                @if($errosMaterias->isNotEmpty())
+                    <div class="alert alert-danger py-2" role="alert">
+                        @foreach($errosMaterias as $erroMateria)
+                            <div>{{ $erroMateria }}</div>
+                        @endforeach
+                    </div>
+                @endif
+
+                @forelse($materiasDominio as $materia)
+                    @php
+                        $jaAcompanhada = in_array($materia->id, $materiasAcompanhadasIds);
+                        $selecionada = in_array($materia->id, old('materias', []));
+                    @endphp
+                    <div class="form-check py-2 border-bottom">
+                        <input class="form-check-input" type="checkbox"
+                               name="materias[]" value="{{ $materia->id }}"
+                               id="dominio-materia-{{ $materia->id }}"
+                               @checked($jaAcompanhada || $selecionada) @disabled($jaAcompanhada)>
+                        <label class="form-check-label w-100" for="dominio-materia-{{ $materia->id }}">
+                            <span class="fw-medium">{{ $materia->nome }}</span>
+                            <small class="d-block text-body-secondary">
+                                {{ $materia->questoes_count }} questões
+                                @if($jaAcompanhada)
+                                    · já acompanhada
+                                @endif
+                            </small>
+                        </label>
+                    </div>
+                @empty
+                    <p class="text-body-secondary mb-0">Nenhuma matéria cadastrada.</p>
+                @endforelse
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" @disabled($todasMateriasAcompanhadas)>
+                    Acompanhar selecionadas
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
@@ -307,6 +398,13 @@ document.addEventListener('DOMContentLoaded', function () {
         const modalDominioBanca = document.getElementById('modalDominioBanca');
         if (modalDominioBanca && typeof bootstrap !== 'undefined') {
             bootstrap.Modal.getOrCreateInstance(modalDominioBanca).show();
+        }
+    @endif
+
+    @if($abrirModalDominioMateria)
+        const modalDominioMateria = document.getElementById('modalDominioMateria');
+        if (modalDominioMateria && typeof bootstrap !== 'undefined') {
+            bootstrap.Modal.getOrCreateInstance(modalDominioMateria).show();
         }
     @endif
 

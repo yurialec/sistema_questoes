@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CadernoErro;
 use App\Models\Banca;
 use App\Models\DominioBanca;
+use App\Models\DominioMateria;
 use App\Models\GradeEstudo;
 use App\Models\HistoricoResposta;
 use App\Models\Materia;
@@ -33,6 +34,19 @@ class DashboardController extends Controller
             }
         }
 
+        $dominiosMateria = DominioMateria::query()
+            ->with(['materia' => fn ($query) => $query->withCount('questoes')])
+            ->where('user_id', Auth::id())
+            ->get();
+
+        foreach ($dominiosMateria as $dominio) {
+            $totalQuestoes = $dominio->materia?->questoes_count ?? 0;
+
+            if ($dominio->total_questoes_materia !== $totalQuestoes) {
+                $dominio->update(['total_questoes_materia' => $totalQuestoes]);
+            }
+        }
+
         $bancas = Banca::withCount('questoes')->orderBy('nome')->get();
         $bancasAcompanhadasIds = $dominiosBanca->pluck('banca_id')->all();
         $todasBancasAcompanhadas = $bancas->isEmpty()
@@ -40,6 +54,14 @@ class DashboardController extends Controller
         $erros = session()->get('errors');
         $errosBancas = collect($erros?->getBag('default')->getMessages() ?? [])
             ->filter(fn($mensagens, $campo) => $campo === 'bancas' || str_starts_with($campo, 'bancas.'))
+            ->flatten()
+            ->values();
+        $materiasDominio = Materia::withCount('questoes')->orderBy('nome')->get();
+        $materiasAcompanhadasIds = $dominiosMateria->pluck('materia_id')->all();
+        $todasMateriasAcompanhadas = $materiasDominio->isEmpty()
+            || $materiasDominio->every(fn ($materia) => in_array($materia->id, $materiasAcompanhadasIds));
+        $errosMaterias = collect($erros?->getBag('default')->getMessages() ?? [])
+            ->filter(fn ($mensagens, $campo) => $campo === 'materias' || str_starts_with($campo, 'materias.'))
             ->flatten()
             ->values();
 
@@ -58,6 +80,12 @@ class DashboardController extends Controller
             'todasBancasAcompanhadas' => $todasBancasAcompanhadas,
             'errosBancas' => $errosBancas,
             'abrirModalDominioBanca' => $errosBancas->isNotEmpty(),
+            'dominiosMateria' => $dominiosMateria,
+            'materiasDominio' => $materiasDominio,
+            'materiasAcompanhadasIds' => $materiasAcompanhadasIds,
+            'todasMateriasAcompanhadas' => $todasMateriasAcompanhadas,
+            'errosMaterias' => $errosMaterias,
+            'abrirModalDominioMateria' => $errosMaterias->isNotEmpty(),
         ]);
     }
 
@@ -302,13 +330,17 @@ class DashboardController extends Controller
             'qtd_erros' => 0,
             'qtd_acertos' => 0,
         ]);
+        DominioMateria::where('user_id', $userId)->update([
+            'qtd_erros' => 0,
+            'qtd_acertos' => 0,
+        ]);
 
         MetaAprovacao::where('user_id', $userId)->update([
             'porcentagem' => 0,
             'rank'        => 'ruim'
         ]);
 
-        return redirect()->back()->with('success', 'Suas estatísticas, domínio das bancas, Caderno de Erros, Curva de Aprendizagem e o progresso da sua Meta foram zerados com sucesso.');
+        return redirect()->back()->with('success', 'Suas estatísticas, domínio das bancas e matérias, Caderno de Erros, Curva de Aprendizagem e o progresso da sua Meta foram zerados com sucesso.');
     }
 
     public function getSugestaoDeHoje()

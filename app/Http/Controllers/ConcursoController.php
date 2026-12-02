@@ -16,6 +16,7 @@ use App\Models\Materia;
 use App\Models\Orgao;
 use App\Models\Questao;
 use App\Services\DominioBancaService;
+use App\Services\DominioMateriaService;
 use App\Services\LeitnerService;
 use App\Services\MetaAprovacaoService;
 use Illuminate\Http\Request;
@@ -176,12 +177,13 @@ class ConcursoController extends Controller
         Request $request,
         LeitnerService $leitnerService,
         MetaAprovacaoService $metaAprovacaoService,
-        DominioBancaService $dominioBancaService
+        DominioBancaService $dominioBancaService,
+        DominioMateriaService $dominioMateriaService
     ) {
         $alternativa = Alternativa::with('questao')->findOrFail($request->alternativa_id);
         $user = Auth::user();
 
-        DB::transaction(function () use ($user, $alternativa, $dominioBancaService) {
+        DB::transaction(function () use ($user, $alternativa, $dominioBancaService, $dominioMateriaService) {
             HistoricoResposta::create([
                 'user_id' => $user->id,
                 'questao_id' => $alternativa->questao_id,
@@ -191,6 +193,12 @@ class ConcursoController extends Controller
             ]);
 
             $dominioBancaService->registrarResposta(
+                $user->id,
+                $alternativa->questao,
+                $alternativa->correta
+            );
+
+            $dominioMateriaService->registrarResposta(
                 $user->id,
                 $alternativa->questao,
                 $alternativa->correta
