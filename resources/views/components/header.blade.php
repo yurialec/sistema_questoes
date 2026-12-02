@@ -6,7 +6,6 @@
 
 <nav class="navbar navbar-expand-lg sticky-top" id="mainNavigation" aria-label="Navegação principal">
     <div class="container-fluid px-3 px-lg-4">
-
         <a href="{{ route('dashboard') }}"
            class="navbar-brand d-flex align-items-center gap-2"
            aria-label="Sistema de Questões — ir para o dashboard">
@@ -18,7 +17,6 @@
                 <small class="brand-caption">Painel de estudos</small>
             </span>
         </a>
-
         <button class="navbar-toggler sq-navbar-toggler shadow-none"
                 type="button"
                 data-bs-toggle="collapse"
@@ -28,7 +26,6 @@
                 aria-label="Alternar navegação">
             <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
-
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             {{-- Navegação Principal --}}
