@@ -1,39 +1,29 @@
 @php
     $usuarioAtual = auth()->user();
     $nomeUsuario = $usuarioAtual->name ?: 'Minha conta';
-    $inicialUsuario = mb_strtoupper(mb_substr(trim($nomeUsuario), 0, 1));
 @endphp
 
-<nav class="navbar navbar-expand-lg sticky-top" id="mainNavigation" aria-label="Navegação principal">
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top" id="mainNavigation" aria-label="Navegação principal">
     <div class="container-fluid px-3 px-lg-4">
-        <a href="{{ route('dashboard') }}"
-           class="navbar-brand d-flex align-items-center gap-2"
-           aria-label="Sistema de Questões — ir para o dashboard">
-            <span class="brand-mark" aria-hidden="true">
-                <i class="fas fa-graduation-cap"></i>
-            </span>
-            <span class="brand-copy">
-                <span class="brand-title">Sistema de Questões</span>
-                <small class="brand-caption">Painel de estudos</small>
-            </span>
+        <a href="{{ route('dashboard') }}" class="navbar-brand fw-semibold" aria-label="Sistema de Questões — ir para o dashboard">
+            Sistema de Questões
         </a>
-        <button class="navbar-toggler sq-navbar-toggler shadow-none"
+        <button class="navbar-toggler"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#mainNavbar"
                 aria-controls="mainNavbar"
                 aria-expanded="false"
                 aria-label="Alternar navegação">
-            <i class="fas fa-bars" aria-hidden="true"></i>
+            <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             {{-- Navegação Principal --}}
-            <ul class="navbar-nav main-navigation-links me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('responder') ? 'active' : '' }}" href="{{ route('responder') }}" @if(request()->routeIs('responder')) aria-current="page" @endif>
-                        <i class="nav-icon fas fa-circle-play" aria-hidden="true"></i>
                         Responder
                     </a>
                 </li>
@@ -45,7 +35,6 @@
                        role="button"
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
-                        <i class="nav-icon fas fa-chart-column" aria-hidden="true"></i>
                         Relatórios
                     </a>
 
@@ -54,7 +43,6 @@
                             <a class="dropdown-item {{ request()->routeIs('dashboard.desempenho-materia') ? 'active' : '' }}"
                                href="{{ route('dashboard.desempenho-materia') }}"
                                @if(request()->routeIs('dashboard.desempenho-materia')) aria-current="page" @endif>
-                                <i class="fas fa-chart-bar me-2 text-primary"></i>
                                 Desempenho
                             </a>
                         </li>
@@ -63,7 +51,6 @@
                             <a class="dropdown-item {{ request()->routeIs('relatorios.curva') ? 'active' : '' }}"
                                href="{{ route('relatorios.curva') }}"
                                @if(request()->routeIs('relatorios.curva')) aria-current="page" @endif>
-                                <i class="fas fa-chart-line me-2 text-primary"></i>
                                 Curva de Aprendizagem
                             </a>
                         </li>
@@ -72,26 +59,23 @@
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('caderno-erros.index') ? 'active' : '' }}" href="{{ route('caderno-erros.index') }}" @if(request()->routeIs('caderno-erros.index')) aria-current="page" @endif>
-                        <i class="nav-icon fas fa-book-open" aria-hidden="true"></i>
                         Caderno de Erros
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('simulados.*') ? 'active' : '' }}" href="{{ route('simulados.index') }}" @if(request()->routeIs('simulados.*')) aria-current="page" @endif>
-                        <i class="nav-icon fas fa-clipboard-check" aria-hidden="true"></i>
                         Simulados
                     </a>
                 </li>
 
                 @if($usuarioAtual->is_admin)
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle text-warning fw-medium {{ request()->routeIs('admin.*') ? 'active-admin' : '' }}"
+                        <a class="nav-link dropdown-toggle text-warning {{ request()->routeIs('admin.*') ? 'active' : '' }}"
                            href="#"
                            role="button"
                            data-bs-toggle="dropdown"
                            aria-expanded="false">
-                            <i class="nav-icon fas fa-shield-halved" aria-hidden="true"></i>
                             Admin
                         </a>
 
@@ -100,7 +84,6 @@
                                 <a class="dropdown-item {{ request()->routeIs('admin.provas.*') ? 'active' : '' }}"
                                    href="{{ route('admin.provas.index') }}"
                                    @if(request()->routeIs('admin.provas.*')) aria-current="page" @endif>
-                                    <i class="fas fa-file-lines me-2 text-primary"></i>
                                     Provas
                                 </a>
                             </li>
@@ -111,83 +94,45 @@
             </ul>
 
             {{-- Menu do Usuário --}}
-            <div class="user-navigation ms-lg-3">
-
-                <div class="dropdown">
-
-                    <button class="btn text-decoration-none dropdown-toggle-hide user-menu-button"
+            <ul class="navbar-nav ms-lg-auto">
+                <li class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle"
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
                             aria-label="Abrir menu da conta de {{ $nomeUsuario }}">
-
-                        <span class="user-avatar" aria-hidden="true">{{ $inicialUsuario }}</span>
-
-                        <span class="user-menu-copy">
-                            <span class="user-name">{{ $nomeUsuario }}</span>
-                            <small class="user-role">{{ $usuarioAtual->is_admin ? 'Administrador' : 'Estudante' }}</small>
-                        </span>
-
-                        <i class="fas fa-chevron-down user-menu-chevron" aria-hidden="true"></i>
+                        {{ $nomeUsuario }}
                     </button>
 
-                    <ul class="dropdown-menu dropdown-menu-lg-end user-dropdown-menu">
-
-                        <li class="user-dropdown-summary">
-                            <span class="user-avatar user-avatar--large" aria-hidden="true">{{ $inicialUsuario }}</span>
-                            <span class="min-w-0">
-                                <strong class="d-block text-truncate">{{ $nomeUsuario }}</strong>
-                                <small class="d-block text-body-secondary text-truncate">{{ $usuarioAtual->email }}</small>
-                            </span>
-                        </li>
-
+                    <ul class="dropdown-menu dropdown-menu-lg-end">
+                        <li><h6 class="dropdown-header">{{ $usuarioAtual->is_admin ? 'Administrador' : 'Estudante' }}</h6></li>
+                        <li><span class="dropdown-item-text small text-body-secondary">{{ $usuarioAtual->email }}</span></li>
                         <li><hr class="dropdown-divider"></li>
-
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2 {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
+                            <a class="dropdown-item {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
                                href="{{ route('profile.edit') }}"
                                @if(request()->routeIs('profile.edit')) aria-current="page" @endif>
-                                <i class="fas fa-user text-secondary"></i>
-                                <span>Meu Perfil</span>
+                                Meu Perfil
                             </a>
                         </li>
-
                         <li>
                             <form action="{{ url('/dashboard/resetar') }}"
                                   method="POST"
-                                  class="m-0"
                                   onsubmit="return confirm('Tem certeza que deseja zerar todas as estatísticas? Esta ação não pode ser desfeita.');">
                                 @csrf
-
-                                <button type="submit"
-                                        class="dropdown-item d-flex align-items-center gap-2 w-100 border-0 bg-transparent text-danger">
-                                    <i class="fas fa-trash-alt text-danger"></i>
-                                    <span>Zerar Estatísticas</span>
-                                </button>
+                                <button type="submit" class="dropdown-item text-danger">Zerar Estatísticas</button>
                             </form>
                         </li>
-
+                        <li><hr class="dropdown-divider"></li>
                         <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li>
-                            <form action="{{ route('logout') }}"
-                                  method="POST"
-                                  class="m-0">
+                            <form action="{{ route('logout') }}" method="POST">
                                 @csrf
-
-                                <button type="submit"
-                                        class="dropdown-item d-flex align-items-center gap-2 w-100 border-0 bg-transparent text-danger">
-                                    <i class="fas fa-arrow-right-from-bracket text-danger"></i>
-                                    <span>Sair</span>
-                                </button>
+                                <button type="submit" class="dropdown-item text-danger">Sair</button>
                             </form>
                         </li>
-
                     </ul>
-                </div>
-            </div>
+                </li>
+            </ul>
 
         </div>
     </div>
@@ -269,7 +214,7 @@
                             </button>
                         </div>
 
-                        <div class="year-options border rounded p-2"
+                        <div class="border rounded p-2"
                              aria-describedby="metaAnosAjuda">
 
                             @forelse (\App\Models\Ano::orderBy('ano', 'desc')->get() as $ano)
@@ -325,7 +270,6 @@
 
                     <button type="submit"
                             class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2">
-                        <i class="fa-solid fa-floppy-disk fa-xs"></i>
                         Criar Meta
                     </button>
 
