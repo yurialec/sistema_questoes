@@ -97,19 +97,11 @@
 
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item {{ request()->routeIs('admin.questoes.*') ? 'active' : '' }}"
-                                   href="{{ route('admin.questoes.index') }}"
-                                   @if(request()->routeIs('admin.questoes.*')) aria-current="page" @endif>
-                                    <i class="fas fa-pen-to-square me-2 text-primary"></i>
-                                    Editar questões
-                                </a>
-                            </li>
-                            <li>
                                 <a class="dropdown-item {{ request()->routeIs('admin.provas.*') ? 'active' : '' }}"
-                                   href="{{ route('admin.provas.cadastrar') }}"
+                                   href="{{ route('admin.provas.index') }}"
                                    @if(request()->routeIs('admin.provas.*')) aria-current="page" @endif>
-                                    <i class="fas fa-file-circle-plus me-2 text-primary"></i>
-                                    Cadastrar provas
+                                    <i class="fas fa-file-lines me-2 text-primary"></i>
+                                    Provas
                                 </a>
                             </li>
                         </ul>

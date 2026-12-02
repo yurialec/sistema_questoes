@@ -54,7 +54,7 @@ class AdminQuestaoController extends Controller
         ]);
     }
 
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
         $questao = Questao::with([
             'alternativas',
@@ -68,9 +68,10 @@ class AdminQuestaoController extends Controller
 
         return view('admin.questoes.edit', [
             'questao'  => $questao,
-            'materias' => \App\Models\Materia::orderBy('nome')->get(),
+            'materias' => Materia::orderBy('nome')->get(),
             'assuntos' => \App\Models\Assunto::orderBy('nome')->get(),
             'cargos'   => Cargo::with('orgao')->orderBy('nome')->get(),
+            'voltarParaProva' => $request->boolean('voltar_para_prova'),
         ]);
     }
 
@@ -116,6 +117,14 @@ class AdminQuestaoController extends Controller
                     ]
                 );
             }
+        }
+
+        if ($request->boolean('voltar_para_prova')) {
+            return redirect()->route('admin.provas.edit', [
+                'cargo' => $questao->cargo_id,
+                'ano' => $questao->ano_id,
+                'banca' => $questao->banca_id,
+            ])->with('success', 'Questão atualizada com sucesso!');
         }
 
         return redirect()->route('admin.questoes.index')

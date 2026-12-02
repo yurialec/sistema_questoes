@@ -69,6 +69,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/provas', [AdminProvaController::class, 'index'])->name('admin.provas.index');
         Route::get('/provas/cadastrar', [AdminProvaController::class, 'cadastrar'])->name('admin.provas.cadastrar');
         Route::post('/provas', [AdminProvaController::class, 'cadastrarProva'])->name('admin.provas.store');
+        Route::get('/provas/{cargo}/{ano}/{banca}/editar', [AdminProvaController::class, 'edit'])
+            ->whereNumber(['cargo', 'ano', 'banca'])
+            ->name('admin.provas.edit');
+        Route::put('/provas/{cargo}/{ano}/{banca}', [AdminProvaController::class, 'update'])
+            ->whereNumber(['cargo', 'ano', 'banca'])
+            ->name('admin.provas.update');
         Route::post('/admin/upload-imagem', [AdminQuestaoController::class, 'uploadImagem'])->name('admin.upload-imagem');
     });
 

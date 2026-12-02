@@ -12,9 +12,21 @@ use App\Models\Orgao;
 use App\Models\Questao;
 use App\Models\TextoComplementar;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class JsonQuestoesImporter
 {
+    private const NOME_MATERIA_TI = 'Tecnologia da Informação';
+
+    private const ALIASES_MATERIA_TI = [
+        'Tecnologia da Informação',
+        'Conhecimentos Específicos',
+        'Conhecimentos Específicos - Arquitetura e Infraestrutura',
+        'Conhecimentos Específicos - Banco de Dados e Programação',
+        'Conhecimentos Específicos - Desenvolvimento e Arquitetura',
+        'Conhecimentos Específicos - Governança, Segurança e Gestão',
+    ];
+
     public function importarBloco(array $bloco, string $nomeArquivo): int
     {
         try {
@@ -27,8 +39,10 @@ class JsonQuestoesImporter
                 'orgao_id' => $orgao->id,
             ]);
 
+            $nomeMateria = $this->normalizarNomeMateria($bloco['materia']);
+
             $materia = Materia::firstOrCreate(
-                ['nome' => $bloco['materia']],
+                ['nome' => $nomeMateria],
                 ['tipo' => $bloco['tipo_materia']]
             );
 
@@ -94,5 +108,19 @@ class JsonQuestoesImporter
                 $exception
             );
         }
+    }
+
+    private function normalizarNomeMateria(string $nome): string
+    {
+        $nome = Str::squish($nome);
+        $chave = Str::lower(Str::ascii($nome));
+
+        foreach (self::ALIASES_MATERIA_TI as $alias) {
+            if ($chave === Str::lower(Str::ascii($alias))) {
+                return self::NOME_MATERIA_TI;
+            }
+        }
+
+        return $nome;
     }
 }

@@ -13,7 +13,7 @@
                 ID: {{ $questao->id }} <span class="mx-1">•</span> Matéria: {{ $questao->materia->nome ?? 'N/A' }}
             </p>
         </div>
-        <a href="{{ route('admin.questoes.index') }}" class="btn btn-outline-secondary btn-sm">
+        <a href="{{ $voltarParaProva ? route('admin.provas.edit', ['cargo' => $questao->cargo_id, 'ano' => $questao->ano_id, 'banca' => $questao->banca_id]) : route('admin.questoes.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="fas fa-arrow-left me-1"></i> Voltar para Lista
         </a>
     </div>
@@ -33,6 +33,9 @@
     <form action="{{ route('admin.questoes.update', $questao->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
+        @if($voltarParaProva)
+            <input type="hidden" name="voltar_para_prova" value="1">
+        @endif
 
         <!-- SEÇÃO 1: DADOS GERAIS -->
         <div class="accordion mb-4" id="accDadosGerais">
@@ -187,7 +190,7 @@
 
         <!-- BOTÕES DE AÇÃO -->
         <div class="d-flex justify-content-end gap-2 mt-4 mb-5 pt-3 border-top border-secondary-subtle">
-            <a href="{{ route('admin.questoes.index') }}" class="btn btn-outline-secondary px-4">
+            <a href="{{ $voltarParaProva ? route('admin.provas.edit', ['cargo' => $questao->cargo_id, 'ano' => $questao->ano_id, 'banca' => $questao->banca_id]) : route('admin.questoes.index') }}" class="btn btn-outline-secondary px-4">
                 Cancelar
             </a>
             <button type="submit" class="btn btn-primary px-5 fw-semibold shadow-sm">

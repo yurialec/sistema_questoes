@@ -32,6 +32,7 @@
                         <th>Banca</th>
                         <th>Ano</th>
                         <th class="text-end">Questões</th>
+                        <th class="text-end">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -45,10 +46,20 @@
                                 {{ $prova->questoes_count }}
                                 {{ $prova->questoes_count === 1 ? 'questão' : 'questões' }}
                             </td>
+                            <td class="text-end">
+                                <a
+                                    href="{{ route('admin.provas.edit', ['cargo' => $prova->cargo_id, 'ano' => $prova->ano_id, 'banca' => $prova->banca_id]) }}"
+                                    class="btn btn-outline-primary btn-sm"
+                                    aria-label="Editar prova de {{ $prova->cargo->nome ?? 'cargo não informado' }}"
+                                >
+                                    <i class="fas fa-pen-to-square me-1" aria-hidden="true"></i>
+                                    Editar
+                                </a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-body-secondary py-5">
+                            <td colspan="6" class="text-center text-body-secondary py-5">
                                 Nenhuma prova cadastrada.
                             </td>
                         </tr>
