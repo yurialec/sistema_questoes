@@ -162,7 +162,7 @@ class ConcursoController extends Controller
             'bancas' => Banca::orderBy('nome')->get(),
             'anos' => Ano::orderBy('ano', 'desc')->get(),
             'cargos' => Cargo::orderBy('nome')->get(),
-            'materias' => DB::table('materias')->where('nome', 'Tecnologia da Informação')->groupBy('nome')->get(),
+            'materias' => Materia::select('nome', DB::raw('MIN(id) as id'))->groupBy('nome')->orderBy('nome')->get(),
             'gruposAssunto' => $gruposAssunto,
             'dadosGruposAssunto' => $dadosGruposAssunto,
             'filtrosSalvos' => FiltroSalvo::where('user_id', $userId)->orderBy('nome')->get(),
