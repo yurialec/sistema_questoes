@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Banca;
 use App\Models\Cargo;
 use App\Models\FiltroSalvo;
 use App\Models\MetaAprovacao;
@@ -10,49 +11,63 @@ use Exception;
 
 class MetaAprovacaoService
 {
-    public function criarMeta($userId, $cargoId, array $anos = [])
+    public function criarMeta(int $userId, ?int $cargoId, ?int $bancaId, array $anos = [])
     {
-        $metaExistente = MetaAprovacao::where('user_id', $userId)->first();
-        if ($metaExistente) {
-            throw new Exception('Você já possui uma meta ativa. Exclua a atual antes de criar uma nova.');
+        if (($cargoId === null) === ($bancaId === null)) {
+            throw new Exception('Selecione somente um cargo ou uma banca para a meta.');
         }
 
-        $cargo = Cargo::findOrFail($cargoId);
+        $anos = array_values(array_unique(array_map('intval', $anos)));
 
-        $filtros = [
-            'cargo_id' => [$cargoId],
-        ];
+        return DB::transaction(function () use ($userId, $cargoId, $bancaId, $anos) {
+            $metaExistente = MetaAprovacao::where('user_id', $userId)->first();
+            if ($metaExistente) {
+                throw new Exception('Você já possui uma meta ativa. Exclua a atual antes de criar uma nova.');
+            }
 
-        if ($cargo->orgao_id) {
-            $filtros['orgao_id'] = [$cargo->orgao_id];
-        }
+            $cargo = $cargoId !== null ? Cargo::findOrFail($cargoId) : null;
+            $banca = $bancaId !== null ? Banca::findOrFail($bancaId) : null;
+            $filtros = [];
 
-        if (!empty($anos)) {
-            $filtros['ano_id'] = $anos;
-        }
+            if ($cargo) {
+                $filtros['cargo_id'] = [$cargo->id];
 
-        $filtroSalvo = FiltroSalvo::create([
-            'user_id'   => $userId,
-            'nome'      => 'Meta ' . $cargo->nome,
-            'filtros'   => $filtros,
-            'is_padrao' => false,
-        ]);
+                if ($cargo->orgao_id) {
+                    $filtros['orgao_id'] = [$cargo->orgao_id];
+                }
+            } else {
+                $filtros['banca_id'] = [$banca->id];
+            }
 
-        $meta = MetaAprovacao::create([
-            'user_id'         => $userId,
-            'cargo_id'        => $cargoId,
-            'filtro_salvo_id' => $filtroSalvo->id,
-            'anos'            => !empty($anos) ? $anos : null,
-            'porcentagem'     => 0,
-            'rank'            => 'ruim',
-        ]);
+            if ($anos !== []) {
+                $filtros['ano_id'] = $anos;
+            }
 
-        return $meta->load('cargo', 'filtroSalvo');
+            $nomeAlvo = $cargo?->nome ?? $banca->nome;
+            $filtroSalvo = FiltroSalvo::create([
+                'user_id'   => $userId,
+                'nome'      => 'Meta ' . $nomeAlvo,
+                'filtros'   => $filtros,
+                'is_padrao' => false,
+            ]);
+
+            $meta = MetaAprovacao::create([
+                'user_id'         => $userId,
+                'cargo_id'        => $cargo?->id,
+                'banca_id'        => $banca?->id,
+                'filtro_salvo_id' => $filtroSalvo->id,
+                'anos'            => $anos !== [] ? $anos : null,
+                'porcentagem'     => 0,
+                'rank'            => 'ruim',
+            ]);
+
+            return $meta->load('cargo', 'banca', 'filtroSalvo');
+        });
     }
 
     public function getMetaAtiva($userId)
     {
-        return MetaAprovacao::with('cargo', 'filtroSalvo')
+        return MetaAprovacao::with('cargo', 'banca', 'filtroSalvo')
             ->where('user_id', $userId)
             ->first();
     }
@@ -84,7 +99,14 @@ class MetaAprovacaoService
             return null;
         }
 
-        $totalQuery = DB::table('questoes')->where('cargo_id', $meta->cargo_id);
+        $campoAlvo = $meta->banca_id !== null ? 'banca_id' : 'cargo_id';
+        $alvoId = $meta->banca_id ?? $meta->cargo_id;
+
+        if ($alvoId === null) {
+            return null;
+        }
+
+        $totalQuery = DB::table('questoes')->where($campoAlvo, $alvoId);
 
         if (!empty($meta->anos)) {
             $totalQuery->whereIn('ano_id', $meta->anos);
@@ -95,7 +117,7 @@ class MetaAprovacaoService
         $ultimasRespostas = DB::table('historico_respostas as hr')
             ->join('questoes as q', 'hr.questao_id', '=', 'q.id')
             ->where('hr.user_id', $userId)
-            ->where('q.cargo_id', $meta->cargo_id)
+            ->where('q.' . $campoAlvo, $alvoId)
             ->when(!empty($meta->anos), fn($q) => $q->whereIn('q.ano_id', $meta->anos))
             ->whereIn('hr.id', function ($sub) use ($userId) {
                 $sub->selectRaw('MAX(hr2.id)')

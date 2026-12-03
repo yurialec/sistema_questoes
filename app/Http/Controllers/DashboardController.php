@@ -257,7 +257,7 @@ class DashboardController extends Controller
 
     private function obterMetaAtiva(): ?MetaAprovacao
     {
-        return MetaAprovacao::with('cargo')
+        return MetaAprovacao::with('cargo', 'banca', 'filtroSalvo')
             ->where('user_id', Auth::id())
             ->first();
     }
@@ -429,23 +429,37 @@ class DashboardController extends Controller
             return $this->sugestaoInteligente($userId);
         }
 
-        $materiasIds = DB::table('questoes')
-            ->where('cargo_id', $meta->cargo_id)
+        $questoesDaMeta = DB::table('questoes')
             ->whereNotNull('materia_id')
-            ->distinct()
-            ->pluck('materia_id')
-            ->all();
+            ->when($meta->banca_id !== null, fn ($query) => $query->where('banca_id', $meta->banca_id))
+            ->when($meta->banca_id === null && $meta->cargo_id !== null, fn ($query) => $query->where('cargo_id', $meta->cargo_id))
+            ->when(! empty($meta->anos), fn ($query) => $query->whereIn('ano_id', $meta->anos));
+
+        if ($meta->cargo_id === null && $meta->banca_id === null) {
+            return null;
+        }
+
+        $materiasIds = $questoesDaMeta->distinct()->pluck('materia_id')->all();
 
         if (empty($materiasIds)) {
             return null;
         }
 
-        return $this->sugestaoInteligente($userId, $materiasIds);
+        return $this->sugestaoInteligente(
+            $userId,
+            $materiasIds,
+            $meta->cargo_id,
+            $meta->banca_id,
+            $meta->anos
+        );
     }
 
     private function sugestaoInteligente(
         int $userId,
-        ?array $materiasIds = null
+        ?array $materiasIds = null,
+        ?int $cargoId = null,
+        ?int $bancaId = null,
+        ?array $anosIds = null
     ) {
         $hoje = now('America/Sao_Paulo');
 
@@ -462,10 +476,20 @@ class DashboardController extends Controller
             }
         }
 
+        if ($anosIds !== null) {
+            $anosIds = array_values(array_unique(array_map('intval', $anosIds)));
+            sort($anosIds);
+        }
+
         // Se a meta mudar, o cache também será diferente.
         $escopo = $materiasIds === null
             ? 'todas'
-            : 'meta_' . md5(implode(',', $materiasIds));
+            : 'meta_' . md5(json_encode([
+                'materias' => $materiasIds,
+                'cargo' => $cargoId,
+                'banca' => $bancaId,
+                'anos' => $anosIds,
+            ]));
 
         $cacheKey = "sugestao_estudo_{$userId}_"
             . $hoje->format('Y-m-d')
@@ -474,7 +498,7 @@ class DashboardController extends Controller
         $materiaId = Cache::remember(
             $cacheKey,
             $hoje->copy()->endOfDay(),
-            function () use ($userId, $materiasIds) {
+            function () use ($userId, $materiasIds, $cargoId, $bancaId, $anosIds) {
 
                 // Busca somente as matérias permitidas.
                 $query = Materia::query();
@@ -495,7 +519,7 @@ class DashboardController extends Controller
 
                 // REGRA 1:
                 // Identifica as matérias que o usuário já respondeu.
-                $materiasRespondidasIds = HistoricoResposta::query()
+                $materiasRespondidasQuery = HistoricoResposta::query()
                     ->join(
                         'questoes',
                         'historico_respostas.questao_id',
@@ -503,7 +527,21 @@ class DashboardController extends Controller
                         'questoes.id'
                     )
                     ->where('historico_respostas.user_id', $userId)
-                    ->whereIn('questoes.materia_id', $idsPermitidos)
+                    ->whereIn('questoes.materia_id', $idsPermitidos);
+
+                if ($cargoId !== null) {
+                    $materiasRespondidasQuery->where('questoes.cargo_id', $cargoId);
+                }
+
+                if ($bancaId !== null) {
+                    $materiasRespondidasQuery->where('questoes.banca_id', $bancaId);
+                }
+
+                if ($anosIds !== null && $anosIds !== []) {
+                    $materiasRespondidasQuery->whereIn('questoes.ano_id', $anosIds);
+                }
+
+                $materiasRespondidasIds = $materiasRespondidasQuery
                     ->distinct()
                     ->pluck('questoes.materia_id')
                     ->all();
@@ -520,7 +558,7 @@ class DashboardController extends Controller
                 // REGRA 3:
                 // Todas as matérias já foram respondidas.
                 // Identifica a matéria com menor aproveitamento.
-                $stats = DB::table('historico_respostas as hr')
+                $statsQuery = DB::table('historico_respostas as hr')
                     ->join(
                         'questoes as q',
                         'hr.questao_id',
@@ -528,7 +566,21 @@ class DashboardController extends Controller
                         'q.id'
                     )
                     ->where('hr.user_id', $userId)
-                    ->whereIn('q.materia_id', $idsPermitidos)
+                    ->whereIn('q.materia_id', $idsPermitidos);
+
+                if ($cargoId !== null) {
+                    $statsQuery->where('q.cargo_id', $cargoId);
+                }
+
+                if ($bancaId !== null) {
+                    $statsQuery->where('q.banca_id', $bancaId);
+                }
+
+                if ($anosIds !== null && $anosIds !== []) {
+                    $statsQuery->whereIn('q.ano_id', $anosIds);
+                }
+
+                $stats = $statsQuery
                     ->select(
                         'q.materia_id',
                         DB::raw(

@@ -169,12 +169,51 @@
                 <div class="modal-body pt-2">
 
                     <p class="text-body-secondary small mb-3">
-                        Selecione o cargo desejado. O sistema criará
+                        Selecione um cargo ou uma banca. O sistema criará
                         automaticamente um filtro e acompanhará seu
                         progresso até a aprovação.
                     </p>
 
+                    @php
+                        $tipoMetaSelecionado = old('tipo_meta', 'cargo');
+                    @endphp
+
                     <div class="mb-3">
+                        <div class="form-label small fw-semibold text-uppercase text-body-secondary">
+                            Tipo da meta
+                        </div>
+
+                        <div class="btn-group w-100" role="group" aria-label="Tipo da meta de aprovação">
+                            <input class="btn-check"
+                                   type="radio"
+                                   name="tipo_meta"
+                                   id="tipoMetaCargo"
+                                   value="cargo"
+                                   autocomplete="off"
+                                   @checked($tipoMetaSelecionado === 'cargo')>
+                            <label class="btn btn-outline-primary" for="tipoMetaCargo">
+                                <i class="fa-solid fa-briefcase me-1" aria-hidden="true"></i>Cargo
+                            </label>
+
+                            <input class="btn-check"
+                                   type="radio"
+                                   name="tipo_meta"
+                                   id="tipoMetaBanca"
+                                   value="banca"
+                                   autocomplete="off"
+                                   @checked($tipoMetaSelecionado === 'banca')>
+                            <label class="btn btn-outline-primary" for="tipoMetaBanca">
+                                <i class="fa-solid fa-building-columns me-1" aria-hidden="true"></i>Banca
+                            </label>
+                        </div>
+
+                        @error('tipo_meta')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3 {{ $tipoMetaSelecionado === 'cargo' ? '' : 'd-none' }}"
+                         id="metaCargoGrupo">
                         <label class="form-label small fw-semibold text-uppercase text-body-secondary"
                                for="metaCargo">
                             Cargo
@@ -183,7 +222,8 @@
                         <select class="form-select @error('cargo_id') is-invalid @enderror"
                                 id="metaCargo"
                                 name="cargo_id"
-                                required>
+                                @disabled($tipoMetaSelecionado !== 'cargo')
+                                @if($tipoMetaSelecionado === 'cargo') required @endif>
 
                             <option value="" disabled @selected(!old('cargo_id'))>
                                 Selecione um cargo
@@ -198,6 +238,36 @@
                         </select>
 
                         @error('cargo_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3 {{ $tipoMetaSelecionado === 'banca' ? '' : 'd-none' }}"
+                         id="metaBancaGrupo">
+                        <label class="form-label small fw-semibold text-uppercase text-body-secondary"
+                               for="metaBanca">
+                            Banca
+                        </label>
+
+                        <select class="form-select @error('banca_id') is-invalid @enderror"
+                                id="metaBanca"
+                                name="banca_id"
+                                @disabled($tipoMetaSelecionado !== 'banca')
+                                @if($tipoMetaSelecionado === 'banca') required @endif>
+
+                            <option value="" disabled @selected(!old('banca_id'))>
+                                Selecione uma banca
+                            </option>
+
+                            @foreach (\App\Models\Banca::orderBy('nome')->get() as $banca)
+                                <option value="{{ $banca->id }}" @selected((string) old('banca_id') === (string) $banca->id)>
+                                    {{ $banca->nome }}
+                                </option>
+                            @endforeach
+
+                        </select>
+
+                        @error('banca_id')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
@@ -282,6 +352,41 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+
+    /* Alternar o alvo da meta entre cargo e banca */
+    const tipoMetaInputs = document.querySelectorAll('input[name="tipo_meta"]');
+    const metaCargoGrupo = document.getElementById('metaCargoGrupo');
+    const metaBancaGrupo = document.getElementById('metaBancaGrupo');
+    const metaCargo = document.getElementById('metaCargo');
+    const metaBanca = document.getElementById('metaBanca');
+
+    const atualizarTipoMeta = () => {
+        const tipoSelecionado = document.querySelector('input[name="tipo_meta"]:checked')?.value ?? 'cargo';
+        const porCargo = tipoSelecionado === 'cargo';
+
+        metaCargoGrupo?.classList.toggle('d-none', !porCargo);
+        metaBancaGrupo?.classList.toggle('d-none', porCargo);
+
+        if (metaCargo) {
+            metaCargo.disabled = !porCargo;
+            metaCargo.required = porCargo;
+        }
+
+        if (metaBanca) {
+            metaBanca.disabled = porCargo;
+            metaBanca.required = !porCargo;
+        }
+    };
+
+    tipoMetaInputs.forEach(input => input.addEventListener('change', atualizarTipoMeta));
+    atualizarTipoMeta();
+
+    @if($errors->hasAny(['tipo_meta', 'cargo_id', 'banca_id', 'anos', 'anos.*']))
+        const modalMeta = document.getElementById('modalMetaAprovacao');
+        if (modalMeta && typeof bootstrap !== 'undefined') {
+            bootstrap.Modal.getOrCreateInstance(modalMeta).show();
+        }
+    @endif
 
     /* Marcar/Desmarcar anos */
     const btn = document.getElementById('toggleAnos');

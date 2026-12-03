@@ -57,7 +57,9 @@
                                 <i class="fa-solid fa-bullseye me-2" aria-hidden="true"></i>Seu próximo passo
                             </p>
                             <h2 class="h3 fw-bold text-break mb-2">{{ $sugestaoHoje->nome }}</h2>
-                            <p class="text-body-secondary mb-0">Sugestão de estudo para hoje, com base na sua grade.</p>
+                            <p class="text-body-secondary mb-0">
+                                {{ $metaAtiva ? 'Sugestão dentro da sua meta ativa.' : 'Sugestão de estudo para hoje, com base na sua grade.' }}
+                            </p>
                         </div>
                         <a href="{{ route('responder', $filtrosEstudarAgora) }}" class="btn btn-primary flex-shrink-0">
                             <i class="fa-solid fa-play me-2" aria-hidden="true"></i>Estudar agora
@@ -94,9 +96,11 @@
                             ];
                             $config = $rankConfig[$metaAtiva->rank] ?? $rankConfig['ruim'];
                             $metaPct = max(0, min(100, (float) $metaAtiva->porcentagem));
+                            $metaPorBanca = $metaAtiva->banca_id !== null;
+                            $nomeAlvoMeta = $metaPorBanca ? $metaAtiva->banca?->nome : $metaAtiva->cargo?->nome;
                         @endphp
-                        <small class="text-body-secondary">Cargo-alvo</small>
-                        <p class="fw-semibold text-break mb-3">{{ $metaAtiva->cargo->nome }}</p>
+                        <small class="text-body-secondary">{{ $metaPorBanca ? 'Banca-alvo' : 'Cargo-alvo' }}</small>
+                        <p class="fw-semibold text-break mb-3">{{ $nomeAlvoMeta }}</p>
                         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
                             <strong class="fs-2 lh-1">{{ $metaAtiva->porcentagem }}%</strong>
                             <span class="badge {{ $config['badge'] }}">{{ $config['texto'] }}</span>
@@ -107,7 +111,7 @@
                         <small class="text-body-secondary mt-2">{{ $config['status'] }}</small>
                     @else
                         <p class="fw-semibold mb-2">Defina seu objetivo de estudo</p>
-                        <p class="text-body-secondary mb-3">Acompanhe seu progresso em direção ao cargo desejado.</p>
+                        <p class="text-body-secondary mb-3">Acompanhe seu progresso em direção ao cargo ou à banca desejada.</p>
                         <button class="btn btn-primary align-self-start" data-bs-toggle="modal" data-bs-target="#modalMetaAprovacao">
                             <i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Definir meta
                         </button>

@@ -11,6 +11,7 @@ class MetaAprovacao extends Model
     protected $fillable = [
         'user_id',
         'cargo_id',
+        'banca_id',
         'filtro_salvo_id',
         'porcentagem',
         'rank',
@@ -30,6 +31,11 @@ class MetaAprovacao extends Model
     public function cargo()
     {
         return $this->belongsTo(Cargo::class); 
+    }
+
+    public function banca()
+    {
+        return $this->belongsTo(Banca::class);
     }
 
     public function filtroSalvo()
