@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/dashboard/dominio-bancas/{dominioBanca}', [DominioBancaController::class, 'destroy'])->name('dashboard.dominio-bancas.destroy');
     Route::post('/dashboard/dominio-materias', [DominioMateriaController::class, 'store'])->name('dashboard.dominio-materias.store');
     Route::delete('/dashboard/dominio-materias/{dominioMateria}', [DominioMateriaController::class, 'destroy'])->name('dashboard.dominio-materias.destroy');
+    Route::get('/dashboard/desempenho-materia/exportar', [DashboardController::class, 'exportarDesempenhoPorMateria'])->name('dashboard.desempenho-materia.exportar');
     Route::get('/dashboard/desempenho-materia', [DashboardController::class, 'desempenhoPorMateria'])->name('dashboard.desempenho-materia');
     Route::post('/dashboard/resetar', [DashboardController::class, 'resetar']);
     // Route::get('/questao/{id}/responder', [ConcursoController::class, 'responder']);

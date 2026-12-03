@@ -12,9 +12,11 @@ use App\Models\Materia;
 use App\Models\MetaAprovacao;
 use App\Models\ProgressoQuestao;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Response;
 
 class DashboardController extends Controller
 {
@@ -262,26 +264,98 @@ class DashboardController extends Controller
 
     public function desempenhoPorMateria()
     {
-        $materiasData = Materia::with('assuntos')->get()->map(function ($materia) {
+        $materiasData = $this->obterDesempenhoPorMateria((int) Auth::id());
+
+        return view('dashboard.desempenho', compact('materiasData'));
+    }
+
+    public function exportarDesempenhoPorMateria()
+    {
+        $materiasData = $this->obterDesempenhoPorMateria((int) Auth::id());
+        $totalRespondidas = (int) $materiasData->sum('total_respondidas');
+        $totalAcertos = (int) $materiasData->sum('total_acertos');
+        $totalErros = (int) $materiasData->sum('total_erros');
+
+        $payload = [
+            'formato' => [
+                'versao' => '1.0',
+                'tipo' => 'desempenho_por_materia_e_assunto',
+                'descricao' => 'Métricas de estudo estruturadas para avaliação por ferramentas de inteligência artificial.',
+            ],
+            'gerado_em' => now()->toIso8601String(),
+            'metodologia' => [
+                'escopo' => 'Todo o histórico de respostas do usuário autenticado até o momento da exportação.',
+                'respostas' => 'Cada registro do histórico é contabilizado como uma resposta, inclusive novas tentativas da mesma questão.',
+                'aproveitamento_percentual' => 'Total de acertos dividido pelo total de respostas, multiplicado por 100.',
+            ],
+            'resumo_geral' => [
+                'materias_com_respostas' => $materiasData->count(),
+                'total_respondidas' => $totalRespondidas,
+                'total_acertos' => $totalAcertos,
+                'total_erros' => $totalErros,
+                'aproveitamento_percentual' => $totalRespondidas > 0
+                    ? round(($totalAcertos / $totalRespondidas) * 100, 2)
+                    : 0,
+            ],
+            'materias' => $materiasData->map(fn (array $materia) => [
+                'nome' => $materia['nome'],
+                'tipo' => $materia['tipo'],
+                'total_respondidas' => $materia['total_respondidas'],
+                'total_acertos' => $materia['total_acertos'],
+                'total_erros' => $materia['total_erros'],
+                'aproveitamento_percentual' => $materia['aproveitamento'],
+                'assuntos' => $materia['assuntos']->map(fn (array $assunto) => [
+                    'nome' => $assunto['nome'],
+                    'total_questoes_disponiveis' => $assunto['total_questoes'],
+                    'respondidas' => $assunto['respondidas'],
+                    'acertos' => $assunto['acertos'],
+                    'erros' => $assunto['erros'],
+                    'aproveitamento_percentual' => $assunto['aproveitamento'],
+                ])->values()->all(),
+            ])->values()->all(),
+        ];
+
+        $nomeArquivo = 'desempenho-materia-'.now()->format('Y-m-d').'.json';
+
+        return Response::make(
+            json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+            200,
+            [
+                'Content-Type' => 'application/json; charset=UTF-8',
+                'Content-Disposition' => 'attachment; filename="'.$nomeArquivo.'"',
+            ]
+        );
+    }
+
+    private function obterDesempenhoPorMateria(int $userId): Collection
+    {
+        $estatisticasPorAssunto = DB::table('historico_respostas as hr')
+            ->join('questoes as q', 'q.id', '=', 'hr.questao_id')
+            ->where('hr.user_id', $userId)
+            ->whereNotNull('q.assunto_id')
+            ->groupBy('q.assunto_id')
+            ->select(
+                'q.assunto_id',
+                DB::raw('COUNT(hr.id) as respondidas'),
+                DB::raw('SUM(CASE WHEN hr.acertou = 1 THEN 1 ELSE 0 END) as acertos'),
+                DB::raw('SUM(CASE WHEN hr.acertou = 0 THEN 1 ELSE 0 END) as erros')
+            )
+            ->get()
+            ->keyBy('assunto_id');
+
+        $materiasData = Materia::with([
+            'assuntos' => fn ($query) => $query->withCount('questoes'),
+        ])->get()->map(function ($materia) use ($estatisticasPorAssunto) {
             $materiaTotalRespondidas = 0;
             $materiaTotalAcertos = 0;
             $materiaTotalErros = 0;
 
-            $assuntosData = $materia->assuntos->map(function ($assunto) use (&$materiaTotalRespondidas, &$materiaTotalAcertos, &$materiaTotalErros) {
-                $stats = DB::table('historico_respostas as hr')
-                    ->join('questoes as q', 'q.id', '=', 'hr.questao_id')
-                    ->where('q.assunto_id', $assunto->id)
-                    ->select(
-                        DB::raw('COUNT(hr.id) as respondidas'),
-                        DB::raw('SUM(CASE WHEN hr.acertou = 1 THEN 1 ELSE 0 END) as acertos'),
-                        DB::raw('SUM(CASE WHEN hr.acertou = 0 THEN 1 ELSE 0 END) as erros')
-                    )
-                    ->first();
-
-                $respondidas = $stats->respondidas ?? 0;
-                $acertos = $stats->acertos ?? 0;
-                $erros = $stats->erros ?? 0;
-                $totalQuestoes = $assunto->questoes()->count();
+            $assuntosData = $materia->assuntos->map(function ($assunto) use ($estatisticasPorAssunto, &$materiaTotalRespondidas, &$materiaTotalAcertos, &$materiaTotalErros) {
+                $stats = $estatisticasPorAssunto->get($assunto->id);
+                $respondidas = (int) ($stats->respondidas ?? 0);
+                $acertos = (int) ($stats->acertos ?? 0);
+                $erros = (int) ($stats->erros ?? 0);
+                $totalQuestoes = (int) $assunto->questoes_count;
 
                 $aproveitamento = $respondidas > 0 ? round(($acertos / $respondidas) * 100) : 0;
 
@@ -314,9 +388,7 @@ class DashboardController extends Controller
         });
 
         // Filtra apenas matérias que possuem pelo menos uma questão respondida
-        $materiasData = $materiasData->filter(fn($m) => $m['total_respondidas'] > 0)->values();
-
-        return view('dashboard.desempenho', compact('materiasData'));
+        return $materiasData->filter(fn ($materia) => $materia['total_respondidas'] > 0)->values();
     }
 
     public function resetar()

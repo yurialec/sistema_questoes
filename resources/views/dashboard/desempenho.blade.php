@@ -4,6 +4,15 @@
 
 @section('content')
 <div class="container py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Desempenho por matéria e assunto</h1>
+            <p class="text-body-secondary mb-0">Analise seus resultados ou exporte as métricas para avaliação em outra IA.</p>
+        </div>
+        <a href="{{ route('dashboard.desempenho-materia.exportar') }}" class="btn btn-outline-primary flex-shrink-0" download>
+            <i class="fa-solid fa-file-arrow-down me-2" aria-hidden="true"></i>Baixar desempenho em JSON
+        </a>
+    </div>
 
     @if(count($materiasData) > 0)
 

@@ -6,7 +6,7 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top" id="mainNavigation" aria-label="Navegação principal">
     <div class="container-fluid px-3 px-lg-4">
         <a href="{{ route('dashboard') }}" class="navbar-brand fw-semibold" aria-label="Sistema de Questões — ir para o dashboard">
-            Sistema de Questões
+            <i class="fa-solid fa-house"></i>
         </a>
         <button class="navbar-toggler"
                 type="button"

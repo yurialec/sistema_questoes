@@ -41,9 +41,6 @@
             $nivelPct = $nivelProg > 0 ? max(0, min(100, round(($total - $nivelInicio) / $nivelProg * 100))) : 100;
         }
         $temDesempenhoDiario = collect($acertosData)->sum() + collect($errosData)->sum() > 0;
-        $maiorTotalDiario = max(1, (int) collect($acertosData)->map(
-            fn ($acertosDia, $indice) => (int) $acertosDia + (int) ($errosData[$indice] ?? 0)
-        )->max());
     @endphp
 
     <section class="row g-4 mb-4" aria-label="Plano de estudo">
@@ -124,187 +121,75 @@
         <h2 id="dashboard-visao-geral" class="h5 fw-bold mb-3">
             <i class="fa-solid fa-chart-simple text-primary me-2" aria-hidden="true"></i>Visão geral
         </h2>
-        <div class="row row-cols-2 row-cols-xl-4 g-3 g-lg-4">
-            <div class="col">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
                 <article class="card h-100">
-                    <div class="card-body p-3 p-lg-4">
-                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
-                            <span class="small text-body-secondary">Aproveitamento</span>
-                            <i class="fa-solid fa-chart-pie text-primary fs-5" aria-hidden="true"></i>
-                        </div>
-                        <strong class="fs-3 d-block">{{ $total > 0 ? $percentual . '%' : '—' }}</strong>
-                        <div class="progress mt-2" role="progressbar" aria-label="Aproveitamento" aria-valuenow="{{ $total > 0 ? $aproveitamento : 0 }}" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar bg-primary" style="width: {{ $total > 0 ? $aproveitamento : 0 }}%"></div>
-                        </div>
-                        <small class="text-body-secondary d-block mt-2">{{ $total > 0 ? 'Taxa de acertos' : 'Sem respostas ainda' }}</small>
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-3">
+                        <h3 class="h6 fw-bold mb-0">Aproveitamento geral</h3>
+                        <i class="fa-solid fa-chart-pie text-primary fs-5" aria-hidden="true"></i>
                     </div>
-                </article>
-            </div>
-            <div class="col">
-                <article class="card h-100">
-                    <div class="card-body p-3 p-lg-4">
-                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
-                            <span class="small text-body-secondary">Questões respondidas</span>
-                            <i class="fa-solid fa-list-check text-primary fs-5" aria-hidden="true"></i>
-                        </div>
-                        <strong class="fs-3 d-block">{{ number_format($total, 0, ',', '.') }}</strong>
-                        <small class="text-body-secondary">Total acumulado</small>
-                    </div>
-                </article>
-            </div>
-            <div class="col">
-                <article class="card h-100">
-                    <div class="card-body p-3 p-lg-4">
-                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
-                            <span class="small text-body-secondary">Acertos</span>
-                            <i class="fa-solid fa-circle-check text-success fs-5" aria-hidden="true"></i>
-                        </div>
-                        <strong class="fs-3 text-success d-block">{{ number_format($acertos, 0, ',', '.') }}</strong>
-                        <small class="text-body-secondary">{{ $total > 0 ? round($acertos / $total * 100) . '% do total' : 'Sem respostas' }}</small>
-                    </div>
-                </article>
-            </div>
-            <div class="col">
-                <article class="card h-100">
-                    <div class="card-body p-3 p-lg-4">
-                        <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
-                            <span class="small text-body-secondary">Erros</span>
-                            <i class="fa-solid fa-circle-xmark text-danger fs-5" aria-hidden="true"></i>
-                        </div>
-                        <strong class="fs-3 text-danger d-block">{{ number_format($erros, 0, ',', '.') }}</strong>
-                        <small class="text-body-secondary">{{ $total > 0 ? round($erros / $total * 100) . '% do total' : 'Sem respostas' }}</small>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="row g-4 mb-4" aria-label="Desempenho e evolução">
-        <div class="col-12 col-xl-8">
-            <article class="card h-100">
-                <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-3 p-3 p-lg-4">
-                    <div>
-                        <h2 class="h5 fw-bold mb-1">
-                            <i class="fa-solid fa-chart-column text-primary me-2" aria-hidden="true"></i>Desempenho diário
-                        </h2>
-                        <p class="text-body-secondary small mb-0">Questões respondidas nos últimos 14 dias</p>
-                    </div>
-                    <span class="badge text-bg-secondary">Últimos 14 dias</span>
-                </div>
-                <div class="card-body p-3 p-lg-4">
-                    @if($temDesempenhoDiario)
-                        <div class="d-flex flex-wrap gap-3 small mb-3" aria-label="Legenda">
-                            <span><i class="fa-solid fa-square text-success me-1" aria-hidden="true"></i>Acertos</span>
-                            <span><i class="fa-solid fa-square text-danger me-1" aria-hidden="true"></i>Erros</span>
-                        </div>
-                        <div class="vstack gap-2">
-                            @foreach($datasFormatadas as $i => $dia)
-                                @php
-                                    $acertosDia = (int) ($acertosData[$i] ?? 0);
-                                    $errosDia = (int) ($errosData[$i] ?? 0);
-                                    $larguraAcertos = round($acertosDia / $maiorTotalDiario * 100, 2);
-                                    $larguraErros = round($errosDia / $maiorTotalDiario * 100, 2);
-                                @endphp
-                                <div class="row g-2 align-items-center py-2 border-bottom">
-                                    <div class="col-12 col-sm-2">
-                                        <span class="small fw-semibold">{{ $dia }}</span>
-                                    </div>
-                                    <div class="col-12 col-sm-7">
-                                        <div class="progress" role="progressbar" aria-label="{{ $dia }}: {{ $acertosDia }} acertos e {{ $errosDia }} erros" aria-valuenow="{{ $acertosDia + $errosDia }}" aria-valuemin="0" aria-valuemax="{{ $maiorTotalDiario }}">
-                                            <div class="progress-bar bg-success" style="width: {{ $larguraAcertos }}%">
-                                                <span class="visually-hidden">{{ $acertosDia }} acertos</span>
-                                            </div>
-                                            <div class="progress-bar bg-danger" style="width: {{ $larguraErros }}%">
-                                                <span class="visually-hidden">{{ $errosDia }} erros</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-sm-3">
-                                        <div class="d-flex justify-content-sm-end gap-3 small">
-                                            <span class="text-success" title="Acertos"><i class="fa-solid fa-check me-1" aria-hidden="true"></i>{{ $acertosDia }}</span>
-                                            <span class="text-danger" title="Erros"><i class="fa-solid fa-xmark me-1" aria-hidden="true"></i>{{ $errosDia }}</span>
-                                        </div>
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-3">
+                        @if($total > 0)
+                            <div class="row justify-content-center w-100">
+                                <div class="col-7 col-sm-5 col-lg-8 col-xl-6">
+                                    <div class="ratio ratio-1x1">
+                                        <canvas id="aproveitamentoChart" role="img" aria-label="Gráfico de aproveitamento geral: {{ $acertos }} acertos e {{ $erros }} erros"></canvas>
                                     </div>
                                 </div>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="text-center bg-body-tertiary rounded-3 p-5">
-                            <i class="fa-solid fa-chart-column text-primary fs-2 mb-3" aria-hidden="true"></i>
-                            <p class="fw-semibold mb-1">Nenhum estudo nos últimos 14 dias</p>
-                            <p class="text-body-secondary small mb-0">Responda questões para acompanhar sua evolução aqui.</p>
-                        </div>
-                    @endif
-                </div>
-            </article>
-        </div>
-        <div class="col-12 col-xl-4">
-            <article class="card h-100">
-                <div class="card-header p-3 p-lg-4">
-                    <h2 class="h5 fw-bold mb-0">
-                        <i class="fa-solid fa-arrow-trend-up text-primary me-2" aria-hidden="true"></i>Minha evolução
-                    </h2>
-                </div>
-                <div class="card-body p-3 p-lg-4">
-                    <div class="bg-body-tertiary rounded-3 p-3 mb-2">
-                        <div class="d-flex align-items-center gap-3">
-                            <i class="fa-solid fa-graduation-cap text-primary fs-4" aria-hidden="true"></i>
-                            <div class="flex-grow-1">
-                                <small class="text-body-secondary">Nível do estudante</small>
-                                <div class="fw-bold text-break">{{ $nivel['titulo'] }}</div>
                             </div>
+                            <strong class="fs-2 mt-2">{{ $percentual }}%</strong>
+                            <span class="small text-body-secondary">Taxa geral de acertos</span>
+                        @else
+                            <i class="fa-solid fa-chart-pie text-primary fs-1 mb-3" aria-hidden="true"></i>
+                            <p class="fw-semibold mb-1">Sem respostas ainda</p>
+                            <p class="small text-body-secondary text-center mb-0">Resolva questões para visualizar seu aproveitamento.</p>
+                        @endif
+                        <div class="row w-100 mt-3 pt-3 border-top text-center">
+                            <span class="col-4">
+                                <strong class="d-block"><i class="fa-solid fa-list-check text-primary me-1" aria-hidden="true"></i>{{ number_format($total, 0, ',', '.') }}</strong>
+                                <small class="text-body-secondary">Respondidas</small>
+                            </span>
+                            <span class="col-4">
+                                <strong class="text-success d-block"><i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>{{ number_format($acertos, 0, ',', '.') }}</strong>
+                                <small class="text-body-secondary">Acertos</small>
+                            </span>
+                            <span class="col-4">
+                                <strong class="text-danger d-block"><i class="fa-solid fa-circle-xmark me-1" aria-hidden="true"></i>{{ number_format($erros, 0, ',', '.') }}</strong>
+                                <small class="text-body-secondary">Erros</small>
+                            </span>
                         </div>
-                        @if($nivel['meta'])
-                            <div class="progress mt-3" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuenow="{{ $nivelPct }}" aria-valuemin="0" aria-valuemax="100">
-                                <div class="progress-bar bg-primary" style="width: {{ $nivelPct }}%"></div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-lg-8">
+                <article class="card h-100">
+                    <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-3 p-3">
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">
+                                <i class="fa-solid fa-chart-column text-primary me-2" aria-hidden="true"></i>Desempenho diário
+                            </h3>
+                        </div>
+                        <span class="badge text-bg-secondary">Últimos 14 dias</span>
+                    </div>
+                    <div class="card-body p-3">
+                        @if($temDesempenhoDiario)
+                            <div class="ratio ratio-21x9">
+                                <canvas id="desempenhoDiarioChart" role="img" aria-label="Gráfico de barras com acertos e erros por dia nos últimos 14 dias"></canvas>
+                            </div>
+                        @else
+                            <div class="text-center bg-body-tertiary rounded-3 p-4">
+                                <i class="fa-solid fa-chart-column text-primary fs-2 mb-3" aria-hidden="true"></i>
+                                <p class="fw-semibold mb-1">Nenhum estudo nos últimos 14 dias</p>
+                                <p class="text-body-secondary small mb-0">Responda questões para acompanhar sua evolução aqui.</p>
                             </div>
                         @endif
-                        <p class="small text-body-secondary mt-2 mb-0">
-                            @if($nivel['proximo'])
-                                Faltam {{ $nivelRestante }} questões para <strong>{{ $nivel['proximo'] }}</strong>.
-                            @else
-                                Nível máximo alcançado!
-                            @endif
-                        </p>
                     </div>
-                    <div class="list-group list-group-flush">
-                        <div class="list-group-item bg-transparent px-0 py-3">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="fa-solid fa-fire text-warning fs-5" aria-hidden="true"></i>
-                                <div class="flex-grow-1">
-                                    <small class="text-body-secondary">Sequência atual</small>
-                                    <div class="fw-bold">{{ $streak }} {{ $streak === 1 ? 'dia' : 'dias' }}</div>
-                                </div>
-                                <small class="text-body-secondary text-end">{{ $streak === 0 ? 'Comece hoje' : ($streak < 7 ? 'Continue assim' : ($streak < 30 ? 'Incrível!' : 'Lendário!')) }}</small>
-                            </div>
-                        </div>
-                        <div class="list-group-item bg-transparent px-0 py-3">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="fa-solid fa-calendar-check text-primary fs-5" aria-hidden="true"></i>
-                                <div class="flex-grow-1">
-                                    <small class="text-body-secondary">Último estudo</small>
-                                    <div class="fw-bold text-break">{{ $ultimaRespostaLabel }}</div>
-                                </div>
-                                <small class="text-body-secondary text-end">{{ $diasSemResponder === 0 ? 'Em dia' : ($diasSemResponder === 1 ? 'Mantenha o ritmo' : ($diasSemResponder !== null && $diasSemResponder > 1 ? 'Retome os estudos' : 'Sem respostas')) }}</small>
-                            </div>
-                        </div>
-                        <div class="list-group-item bg-transparent px-0 pt-3 pb-0">
-                            <div class="d-flex align-items-center gap-3">
-                                <i class="fa-solid fa-book-open text-primary fs-5" aria-hidden="true"></i>
-                                <div class="flex-grow-1">
-                                    <small class="text-body-secondary">Matérias cadastradas</small>
-                                    <div class="fw-bold">{{ $materias->count() }}</div>
-                                </div>
-                                <small class="text-body-secondary text-end">{{ $materiasComResposta }} iniciada{{ $materiasComResposta !== 1 ? 's' : '' }}</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
+                </article>
+            </div>
         </div>
     </section>
 
-    <section class="row g-4 align-items-start" aria-label="Domínios acompanhados">
+    <section class="row g-4 align-items-start mb-4" aria-label="Domínios acompanhados">
         <div class="col-12 col-xl-6">
             <article class="card">
                 <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-3 p-3 p-lg-4">
@@ -437,6 +322,75 @@
             </article>
         </div>
     </section>
+
+    <section class="row" aria-labelledby="dashboard-minha-evolucao">
+        <div class="col-12">
+            <article class="card">
+                <div class="card-header p-3 p-lg-4">
+                    <h2 id="dashboard-minha-evolucao" class="h5 fw-bold mb-0">
+                        <i class="fa-solid fa-arrow-trend-up text-primary me-2" aria-hidden="true"></i>Minha evolução
+                    </h2>
+                </div>
+                <div class="card-body p-3 p-lg-4">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+                        <div class="col">
+                            <div class="bg-body-tertiary border rounded-3 p-3 h-100">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="fa-solid fa-graduation-cap text-primary fs-4" aria-hidden="true"></i>
+                                    <div>
+                                        <small class="text-body-secondary">Nível do estudante</small>
+                                        <div class="fw-bold text-break">{{ $nivel['titulo'] }}</div>
+                                    </div>
+                                </div>
+                                @if($nivel['meta'])
+                                    <div class="progress mt-3" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuenow="{{ $nivelPct }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-primary" style="width: {{ $nivelPct }}%"></div>
+                                    </div>
+                                @endif
+                                <p class="small text-body-secondary mt-2 mb-0">
+                                    @if($nivel['proximo'])
+                                        Faltam {{ $nivelRestante }} questões para <strong>{{ $nivel['proximo'] }}</strong>.
+                                    @else
+                                        Nível máximo alcançado!
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-3 h-100 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-fire text-warning fs-4" aria-hidden="true"></i>
+                                <div>
+                                    <small class="text-body-secondary">Sequência atual</small>
+                                    <div class="fw-bold">{{ $streak }} {{ $streak === 1 ? 'dia' : 'dias' }}</div>
+                                    <small class="text-body-secondary">{{ $streak === 0 ? 'Comece hoje' : ($streak < 7 ? 'Continue assim' : ($streak < 30 ? 'Incrível!' : 'Lendário!')) }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-3 h-100 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-calendar-check text-primary fs-4" aria-hidden="true"></i>
+                                <div>
+                                    <small class="text-body-secondary">Último estudo</small>
+                                    <div class="fw-bold text-break">{{ $ultimaRespostaLabel }}</div>
+                                    <small class="text-body-secondary">{{ $diasSemResponder === 0 ? 'Em dia' : ($diasSemResponder === 1 ? 'Mantenha o ritmo' : ($diasSemResponder !== null && $diasSemResponder > 1 ? 'Retome os estudos' : 'Sem respostas')) }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="border rounded-3 p-3 h-100 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-book-open text-primary fs-4" aria-hidden="true"></i>
+                                <div>
+                                    <small class="text-body-secondary">Matérias cadastradas</small>
+                                    <div class="fw-bold">{{ $materias->count() }}</div>
+                                    <small class="text-body-secondary">{{ $materiasComResposta }} iniciada{{ $materiasComResposta !== 1 ? 's' : '' }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
 </div>
 
 {{-- Modal Domínio da Banca --}}
@@ -554,6 +508,7 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     @if($abrirModalDominioBanca)
@@ -569,6 +524,122 @@ document.addEventListener('DOMContentLoaded', function () {
             bootstrap.Modal.getOrCreateInstance(modalDominioMateria).show();
         }
     @endif
+
+    if (typeof Chart === 'undefined') {
+        return;
+    }
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const chartColors = {
+        success: rootStyles.getPropertyValue('--bs-success').trim() || '#198754',
+        danger: rootStyles.getPropertyValue('--bs-danger').trim() || '#dc3545',
+        body: rootStyles.getPropertyValue('--bs-body-color').trim() || '#dee2e6',
+        border: rootStyles.getPropertyValue('--bs-border-color').trim() || '#495057',
+        surface: rootStyles.getPropertyValue('--bs-body-bg').trim() || '#212529',
+    };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const aproveitamentoCanvas = document.getElementById('aproveitamentoChart');
+
+    if (aproveitamentoCanvas) {
+        new Chart(aproveitamentoCanvas, {
+            type: 'doughnut',
+            data: {
+                labels: ['Acertos', 'Erros'],
+                datasets: [{
+                    data: [{{ (int) $acertos }}, {{ (int) $erros }}],
+                    backgroundColor: [chartColors.success, chartColors.danger],
+                    borderColor: chartColors.surface,
+                    borderWidth: 4,
+                    hoverOffset: 4,
+                }],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                animation: reduceMotion ? false : undefined,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ': ' + context.parsed + ' questão(ões)';
+                            },
+                        },
+                    },
+                },
+            },
+        });
+    }
+
+    const desempenhoCanvas = document.getElementById('desempenhoDiarioChart');
+
+    if (desempenhoCanvas) {
+        new Chart(desempenhoCanvas, {
+            type: 'bar',
+            data: {
+                labels: @json($datasFormatadas),
+                datasets: [
+                    {
+                        label: 'Acertos',
+                        data: @json($acertosData),
+                        backgroundColor: chartColors.success,
+                        borderRadius: 4,
+                        barPercentage: 0.7,
+                        categoryPercentage: 0.75,
+                    },
+                    {
+                        label: 'Erros',
+                        data: @json($errosData),
+                        backgroundColor: chartColors.danger,
+                        borderRadius: 4,
+                        barPercentage: 0.7,
+                        categoryPercentage: 0.75,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: reduceMotion ? false : undefined,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            color: chartColors.body,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 18,
+                        },
+                    },
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        border: { display: false },
+                        ticks: {
+                            color: chartColors.body,
+                            autoSkip: true,
+                            maxRotation: 0,
+                            maxTicksLimit: 14,
+                        },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: chartColors.border },
+                        border: { display: false },
+                        ticks: {
+                            color: chartColors.body,
+                            precision: 0,
+                        },
+                    },
+                },
+            },
+        });
+    }
 });
 </script>
 @endpush
