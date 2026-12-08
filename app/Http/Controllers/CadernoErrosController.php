@@ -3,18 +3,47 @@
 namespace App\Http\Controllers;
 
 use App\Models\CadernoErro;
-use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class CadernoErrosController extends Controller
 {
     public function index(Request $request)
     {
-        $dataFiltro = $request->input('data');
+        $fusoHorario = 'America/Sao_Paulo';
+        $hoje = now($fusoHorario)->toDateString();
+        $filtros = [
+            'status' => $request->query('status') ?? 'todos',
+            'data_inicio' => $request->query('data_inicio') ?? $hoje,
+            'data_fim' => $request->query('data_fim') ?? $hoje,
+        ];
 
-        if ($dataFiltro) {
+        $validador = Validator::make($filtros, [
+            'status' => ['string', Rule::in(['todos', 'pendente', 'superado'])],
+            'data_inicio' => ['date_format:Y-m-d'],
+            'data_fim' => ['date_format:Y-m-d'],
+        ], [
+            'status.*' => 'Selecione um status válido.',
+            'data_inicio.date_format' => 'Informe uma data de início válida.',
+            'data_fim.date_format' => 'Informe uma data de fim válida.',
+        ]);
+
+        $validador->after(function ($validador) use ($filtros) {
+            if ($validador->errors()->isEmpty() && $filtros['data_fim'] < $filtros['data_inicio']) {
+                $validador->errors()->add('data_fim', 'A data de fim deve ser igual ou posterior à data de início.');
+            }
+        });
+
+        $erros = null;
+
+        if ($validador->passes()) {
+            $fusoArmazenamento = config('app.timezone');
+            $inicio = CarbonImmutable::parse($filtros['data_inicio'], $fusoHorario)->setTimezone($fusoArmazenamento);
+            $fimExclusivo = CarbonImmutable::parse($filtros['data_fim'], $fusoHorario)->addDay()->setTimezone($fusoArmazenamento);
+
             $erros = CadernoErro::with([
                 'questao.materia',
                 'questao.assunto',
@@ -22,56 +51,35 @@ class CadernoErrosController extends Controller
                 'questao.ano',
                 'questao.banca',
                 'questao.textoComplementar',
-                'questao.alternativas',
-                'alternativa'
+                'alternativa',
             ])
                 ->where('user_id', Auth::id())
-                ->whereDate('created_at', $dataFiltro)
-                ->orderByDesc('created_at')
-                ->get();
-
-            $modoFiltro = true;
-        } else {
-            $primeiroPendente = CadernoErro::where('user_id', Auth::id())
-                ->where('status', 'pendente')
-                ->orderBy('created_at')
-                ->value('created_at');
-
-            if ($primeiroPendente) {
-                $dataFiltro = Carbon::parse($primeiroPendente)->toDateString();
-
-                $erros = CadernoErro::with([
-                    'questao.materia',
-                    'questao.assunto',
-                    'questao.cargo.orgao',
-                    'questao.ano',
-                    'questao.banca',
-                    'questao.textoComplementar',
-                    'questao.alternativas',
-                    'alternativa'
-                ])
-                    ->where('user_id', Auth::id())
-                    ->where('status', 'pendente')
-                    ->whereDate('created_at', $dataFiltro)
-                    ->orderByDesc('created_at')
-                    ->get();
-            } else {
-                $erros = collect();
-                $dataFiltro = now()->toDateString();
-            }
-
-            $modoFiltro = false;
+                ->where('created_at', '>=', $inicio)
+                ->where('created_at', '<', $fimExclusivo)
+                ->when($filtros['status'] !== 'todos', fn ($query) => $query->where('status', $filtros['status']))
+                ->latest()
+                ->orderByDesc('id')
+                ->paginate(15)
+                ->appends($filtros);
         }
 
-        return view('caderno_erros.index', compact('erros', 'dataFiltro', 'modoFiltro'));
+        $errosFiltros = $validador->errors();
+
+        return response()->view(
+            'caderno_erros.index',
+            compact('erros', 'filtros', 'errosFiltros', 'fusoHorario'),
+            $errosFiltros->isEmpty() ? 200 : 422,
+        );
     }
 
     public function updateComoResolver(Request $request, CadernoErro $erro)
     {
-        if ($erro->user_id !== Auth::id()) abort(403);
+        if ($erro->user_id !== Auth::id()) {
+            abort(403);
+        }
 
         $erro->update([
-            'como_resolver' => $request->input('como_resolver')
+            'como_resolver' => $request->input('como_resolver'),
         ]);
 
         return back()->with('success', 'Anotação de resolução salva com sucesso!');
