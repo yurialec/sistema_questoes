@@ -87,10 +87,15 @@ class CadernoErrosController extends Controller
             abort(403);
         }
 
-        $erro->update([
-            'como_resolver' => $request->input('como_resolver'),
+        $request->validate([
+            'como_resolver' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        return back()->with('success', 'Anotação de resolução salva com sucesso!');
+        $erro->update([
+            'como_resolver' => $request->input('como_resolver'),
+            'status' => 'superado',
+        ]);
+
+        return back()->with('success', 'Anotação salva. Questão marcada como superada.');
     }
 }
