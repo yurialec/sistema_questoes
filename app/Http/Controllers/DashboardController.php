@@ -37,7 +37,7 @@ class DashboardController extends Controller
         }
 
         $dominiosMateria = DominioMateria::query()
-            ->with(['materia' => fn ($query) => $query->withCount('questoes')])
+            ->with(['materia' => fn($query) => $query->withCount('questoes')])
             ->where('user_id', Auth::id())
             ->get();
 
@@ -61,11 +61,47 @@ class DashboardController extends Controller
         $materiasDominio = Materia::withCount('questoes')->orderBy('nome')->get();
         $materiasAcompanhadasIds = $dominiosMateria->pluck('materia_id')->all();
         $todasMateriasAcompanhadas = $materiasDominio->isEmpty()
-            || $materiasDominio->every(fn ($materia) => in_array($materia->id, $materiasAcompanhadasIds));
+            || $materiasDominio->every(fn($materia) => in_array($materia->id, $materiasAcompanhadasIds));
         $errosMaterias = collect($erros?->getBag('default')->getMessages() ?? [])
-            ->filter(fn ($mensagens, $campo) => $campo === 'materias' || str_starts_with($campo, 'materias.'))
+            ->filter(fn($mensagens, $campo) => $campo === 'materias' || str_starts_with($campo, 'materias.'))
             ->flatten()
             ->values();
+
+        $statusCounts = CadernoErro::where('user_id', Auth::id())
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $classificacao = CadernoErro::where('user_id', Auth::id())
+            ->selectRaw("
+        CASE
+            WHEN foi_chute = 1 THEN 'chute'
+            WHEN erro_distraido = 1 THEN 'distracao'
+            WHEN motivo_erro IS NOT NULL AND motivo_erro <> '' THEN 'motivo_livre'
+            ELSE 'nao_classificado'
+        END as tipo,
+        COUNT(*) as total
+    ")
+            ->groupBy('tipo')
+            ->pluck('total', 'tipo');
+
+        $errosPorDia = CadernoErro::where('user_id', Auth::id())
+            ->where('created_at', '>=', now()->subDays(13)->startOfDay())
+            ->selectRaw('DATE(created_at) as data, status, COUNT(*) as total')
+            ->groupBy('data', 'status')
+            ->get()
+            ->groupBy('data')
+            ->map(fn($g) => $g->pluck('total', 'status'));
+
+        $errosPorMateria = CadernoErro::query()
+            ->where('caderno_erros.user_id', Auth::id())
+            ->join('questoes', 'questoes.id', '=', 'caderno_erros.questao_id')
+            ->join('materias', 'materias.id', '=', 'questoes.materia_id')
+            ->selectRaw('materias.nome, COUNT(*) as total')
+            ->groupBy('materias.id', 'materias.nome')
+            ->orderByDesc('total')
+            ->limit(5)
+            ->pluck('total', 'nome');
 
         return view('dashboard.index', [
             ...$estatisticas,
@@ -88,6 +124,10 @@ class DashboardController extends Controller
             'todasMateriasAcompanhadas' => $todasMateriasAcompanhadas,
             'errosMaterias' => $errosMaterias,
             'abrirModalDominioMateria' => $errosMaterias->isNotEmpty(),
+            'statusCounts' => $statusCounts,
+            'classificacao' => $classificacao,
+            'errosPorDia' => $errosPorDia,
+            'errosPorMateria' => $errosPorMateria,
         ]);
     }
 
@@ -297,14 +337,14 @@ class DashboardController extends Controller
                     ? round(($totalAcertos / $totalRespondidas) * 100, 2)
                     : 0,
             ],
-            'materias' => $materiasData->map(fn (array $materia) => [
+            'materias' => $materiasData->map(fn(array $materia) => [
                 'nome' => $materia['nome'],
                 'tipo' => $materia['tipo'],
                 'total_respondidas' => $materia['total_respondidas'],
                 'total_acertos' => $materia['total_acertos'],
                 'total_erros' => $materia['total_erros'],
                 'aproveitamento_percentual' => $materia['aproveitamento'],
-                'assuntos' => $materia['assuntos']->map(fn (array $assunto) => [
+                'assuntos' => $materia['assuntos']->map(fn(array $assunto) => [
                     'nome' => $assunto['nome'],
                     'total_questoes_disponiveis' => $assunto['total_questoes'],
                     'respondidas' => $assunto['respondidas'],
@@ -315,14 +355,14 @@ class DashboardController extends Controller
             ])->values()->all(),
         ];
 
-        $nomeArquivo = 'desempenho-materia-'.now()->format('Y-m-d').'.json';
+        $nomeArquivo = 'desempenho-materia-' . now()->format('Y-m-d') . '.json';
 
         return Response::make(
             json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
             200,
             [
                 'Content-Type' => 'application/json; charset=UTF-8',
-                'Content-Disposition' => 'attachment; filename="'.$nomeArquivo.'"',
+                'Content-Disposition' => 'attachment; filename="' . $nomeArquivo . '"',
             ]
         );
     }
@@ -344,7 +384,7 @@ class DashboardController extends Controller
             ->keyBy('assunto_id');
 
         $materiasData = Materia::with([
-            'assuntos' => fn ($query) => $query->withCount('questoes'),
+            'assuntos' => fn($query) => $query->withCount('questoes'),
         ])->get()->map(function ($materia) use ($estatisticasPorAssunto) {
             $materiaTotalRespondidas = 0;
             $materiaTotalAcertos = 0;
@@ -388,7 +428,7 @@ class DashboardController extends Controller
         });
 
         // Filtra apenas matérias que possuem pelo menos uma questão respondida
-        return $materiasData->filter(fn ($materia) => $materia['total_respondidas'] > 0)->values();
+        return $materiasData->filter(fn($materia) => $materia['total_respondidas'] > 0)->values();
     }
 
     public function resetar()
@@ -431,9 +471,9 @@ class DashboardController extends Controller
 
         $questoesDaMeta = DB::table('questoes')
             ->whereNotNull('materia_id')
-            ->when($meta->banca_id !== null, fn ($query) => $query->where('banca_id', $meta->banca_id))
-            ->when($meta->banca_id === null && $meta->cargo_id !== null, fn ($query) => $query->where('cargo_id', $meta->cargo_id))
-            ->when(! empty($meta->anos), fn ($query) => $query->whereIn('ano_id', $meta->anos));
+            ->when($meta->banca_id !== null, fn($query) => $query->where('banca_id', $meta->banca_id))
+            ->when($meta->banca_id === null && $meta->cargo_id !== null, fn($query) => $query->where('cargo_id', $meta->cargo_id))
+            ->when(! empty($meta->anos), fn($query) => $query->whereIn('ano_id', $meta->anos));
 
         if ($meta->cargo_id === null && $meta->banca_id === null) {
             return null;
