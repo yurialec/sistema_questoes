@@ -56,7 +56,7 @@ class CadernoErrosController extends Controller
                 ->where('user_id', Auth::id())
                 ->where('created_at', '>=', $inicio)
                 ->where('created_at', '<', $fimExclusivo)
-                ->when($filtros['status'] !== 'todos', fn ($query) => $query->where('status', $filtros['status']))
+                ->when($filtros['status'] !== 'todos', fn($query) => $query->where('status', $filtros['status']))
                 ->latest()
                 ->orderByDesc('id')
                 ->paginate(15)
@@ -65,9 +65,18 @@ class CadernoErrosController extends Controller
 
         $errosFiltros = $validador->errors();
 
+        $diasPendentes = CadernoErro::query()
+            ->where('user_id', Auth::id())
+            ->where('status', 'pendente')
+            ->get(['created_at'])
+            ->groupBy(fn($erro) => $erro->created_at->copy()->setTimezone($fusoHorario)->toDateString())
+            ->map(fn($grupo) => $grupo->count())
+            ->sortKeysDesc()
+            ->take(30);
+
         return response()->view(
             'caderno_erros.index',
-            compact('erros', 'filtros', 'errosFiltros', 'fusoHorario'),
+            compact('erros', 'filtros', 'errosFiltros', 'fusoHorario', 'diasPendentes'),
             $errosFiltros->isEmpty() ? 200 : 422,
         );
     }
