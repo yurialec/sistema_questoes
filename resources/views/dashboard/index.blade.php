@@ -2,6 +2,34 @@
 
 @section('title', 'Dashboard')
 
+@push('styles')
+<style>
+    .dashboard-chart {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-chart canvas {
+        display: block;
+        max-width: 100%;
+    }
+
+    .dashboard-chart--overview { height: 150px; }
+    .dashboard-chart--daily { height: 190px; }
+    .dashboard-chart--status { height: 145px; }
+    .dashboard-chart--errors-daily { height: 180px; }
+    .dashboard-chart--classification { height: 165px; }
+    .dashboard-chart--subject { height: 200px; }
+
+    @media (max-width: 575.98px) {
+        .dashboard-chart--daily,
+        .dashboard-chart--errors-daily { height: 165px; }
+        .dashboard-chart--subject { height: 180px; }
+    }
+</style>
+@endpush
+
 @section('content')
 
 <div class="container-xxl px-0 px-sm-2">
@@ -125,30 +153,30 @@
         <h2 id="dashboard-visao-geral" class="h5 fw-bold mb-3">
             <i class="fa-solid fa-chart-simple text-primary me-2" aria-hidden="true"></i>Visão geral
         </h2>
-        <div class="row g-4">
+        <div class="row g-3">
             <div class="col-12 col-lg-4">
                 <article class="card h-100">
-                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-3">
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-2 p-sm-3">
                         <h3 class="h6 fw-bold mb-0">Aproveitamento geral</h3>
                         <i class="fa-solid fa-chart-pie text-primary fs-5" aria-hidden="true"></i>
                     </div>
-                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-3">
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-2 p-sm-3">
                         @if($total > 0)
                         <div class="row justify-content-center w-100">
-                            <div class="col-7 col-sm-5 col-lg-8 col-xl-6">
-                                <div class="ratio ratio-1x1">
+                            <div class="col-12 col-sm-8 col-lg-12 col-xl-10">
+                                <div class="dashboard-chart dashboard-chart--overview">
                                     <canvas id="aproveitamentoChart" role="img" aria-label="Gráfico de aproveitamento geral: {{ $acertos }} acertos e {{ $erros }} erros"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <strong class="fs-2 mt-2">{{ $percentual }}%</strong>
+                        <strong class="fs-2 mt-1">{{ $percentual }}%</strong>
                         <span class="small text-body-secondary">Taxa geral de acertos</span>
                         @else
                         <i class="fa-solid fa-chart-pie text-primary fs-1 mb-3" aria-hidden="true"></i>
                         <p class="fw-semibold mb-1">Sem respostas ainda</p>
                         <p class="small text-body-secondary text-center mb-0">Resolva questões para visualizar seu aproveitamento.</p>
                         @endif
-                        <div class="row w-100 mt-3 pt-3 border-top text-center">
+                        <div class="row w-100 mt-2 pt-2 border-top text-center">
                             <span class="col-4">
                                 <strong class="d-block"><i class="fa-solid fa-list-check text-primary me-1" aria-hidden="true"></i>{{ number_format($total, 0, ',', '.') }}</strong>
                                 <small class="text-body-secondary">Respondidas</small>
@@ -167,7 +195,7 @@
             </div>
             <div class="col-12 col-lg-8">
                 <article class="card h-100">
-                    <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-3 p-3">
+                    <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-2 p-2 p-sm-3">
                         <div>
                             <h3 class="h6 fw-bold mb-1">
                                 <i class="fa-solid fa-chart-column text-primary me-2" aria-hidden="true"></i>Desempenho diário
@@ -175,9 +203,9 @@
                         </div>
                         <span class="badge text-bg-secondary">Últimos 14 dias</span>
                     </div>
-                    <div class="card-body p-3">
+                    <div class="card-body p-2 p-sm-3">
                         @if($temDesempenhoDiario)
-                        <div class="ratio ratio-21x9">
+                        <div class="dashboard-chart dashboard-chart--daily">
                             <canvas id="desempenhoDiarioChart" role="img" aria-label="Gráfico de barras com acertos e erros por dia nos últimos 14 dias"></canvas>
                         </div>
                         @else
@@ -242,27 +270,26 @@
         <h2 id="caderno-visao-geral" class="h5 fw-bold mb-3">
             <i class="fa-solid fa-book-open text-danger me-2" aria-hidden="true"></i>
             Caderno de Erros
-            <span class="badge text-bg-danger ms-2 align-middle">Visão geral</span>
         </h2>
-        <div class="row g-4">
+        <div class="row g-3 mb-3">
             <div class="col-12 col-lg-4">
                 <article class="card h-100 border-danger-subtle">
-                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-3">
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-2 p-sm-3">
                         <h3 class="h6 fw-bold mb-0">Status do caderno</h3>
                         <i class="fa-solid fa-circle-half-stroke text-danger fs-5" aria-hidden="true"></i>
                     </div>
-                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-3">
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-2 p-sm-3">
                         @if($cadernoTemStatus)
                         <div class="row justify-content-center w-100">
-                            <div class="col-7 col-sm-5 col-lg-8 col-xl-6">
-                                <div class="ratio ratio-1x1">
+                            <div class="col-12 col-sm-8 col-lg-12 col-xl-10">
+                                <div class="dashboard-chart dashboard-chart--status">
                                     <canvas id="statusCadernoChart"
                                         role="img"
                                         aria-label="Gráfico de status do caderno de erros: {{ $cadernoStatusPendente }} pendentes e {{ $cadernoStatusSuperado }} superados"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <div class="row w-100 mt-3 pt-3 border-top text-center">
+                        <div class="row w-100 mt-2 pt-2 border-top text-center">
                             <span class="col-6">
                                 <strong class="text-danger d-block">
                                     <i class="fa-solid fa-hourglass-half me-1" aria-hidden="true"></i>{{ number_format($cadernoStatusPendente, 0, ',', '.') }}
@@ -287,7 +314,7 @@
 
             <div class="col-12 col-lg-8">
                 <article class="card h-100 border-danger-subtle">
-                    <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-3 p-3">
+                    <div class="card-header d-flex align-items-start justify-content-between flex-wrap gap-2 p-2 p-sm-3">
                         <div>
                             <h3 class="h6 fw-bold mb-1">
                                 <i class="fa-solid fa-chart-column text-danger me-2" aria-hidden="true"></i>Erros por dia
@@ -295,9 +322,9 @@
                         </div>
                         <span class="badge text-bg-secondary">Últimos 14 dias</span>
                     </div>
-                    <div class="card-body p-3">
+                    <div class="card-body p-2 p-sm-3">
                         @if($cadernoTemErrosPorDia)
-                        <div class="ratio ratio-21x9">
+                        <div class="dashboard-chart dashboard-chart--errors-daily">
                             <canvas id="errosPorDiaChart"
                                 role="img"
                                 aria-label="Gráfico de barras empilhadas com erros pendentes e superados por dia nos últimos 14 dias"></canvas>
@@ -313,26 +340,18 @@
                 </article>
             </div>
         </div>
-    </section>
-
-    <section class="mb-4" aria-labelledby="caderno-analise">
-        <h2 id="caderno-analise" class="h5 fw-bold mb-3">
-            <i class="fa-solid fa-magnifying-glass-chart text-danger me-2" aria-hidden="true"></i>
-            Caderno de Erros
-            <span class="badge text-bg-danger ms-2 align-middle">Análise</span>
-        </h2>
-        <div class="row g-4">
+        <div class="row g-3">
             <div class="col-12 col-lg-6">
                 <article class="card h-100 border-danger-subtle">
-                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-3">
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-2 p-sm-3">
                         <h3 class="h6 fw-bold mb-0">Classificação dos erros</h3>
                         <i class="fa-solid fa-tags text-danger fs-5" aria-hidden="true"></i>
                     </div>
-                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-3">
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center p-2 p-sm-3">
                         @if($cadernoTemClassificacao)
                         <div class="row justify-content-center w-100">
-                            <div class="col-8 col-sm-6 col-lg-8 col-xl-6">
-                                <div class="ratio ratio-1x1">
+                            <div class="col-12 col-sm-8 col-lg-12 col-xl-10">
+                                <div class="dashboard-chart dashboard-chart--classification">
                                     <canvas id="classificacaoErrosChart"
                                         role="img"
                                         aria-label="Gráfico de classificação dos erros do caderno por motivo"></canvas>
@@ -350,13 +369,13 @@
 
             <div class="col-12 col-lg-6">
                 <article class="card h-100 border-danger-subtle">
-                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-3">
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2 p-2 p-sm-3">
                         <h3 class="h6 fw-bold mb-0">Erros por matéria</h3>
                         <i class="fa-solid fa-list-ol text-danger fs-5" aria-hidden="true"></i>
                     </div>
-                    <div class="card-body p-3">
+                    <div class="card-body p-2 p-sm-3">
                         @if($cadernoTemErrosPorMateria)
-                        <div class="ratio ratio-4x3">
+                        <div class="dashboard-chart dashboard-chart--subject">
                             <canvas id="errosPorMateriaChart"
                                 role="img"
                                 aria-label="Gráfico de barras horizontais com o total de erros por matéria"></canvas>
@@ -797,7 +816,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             color: chartColors.body,
                             usePointStyle: true,
                             pointStyle: 'circle',
-                            padding: 18,
+                            padding: 12,
                         },
                     },
                 },
@@ -966,7 +985,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             color: chartColors.body,
                             usePointStyle: true,
                             pointStyle: 'circle',
-                            padding: 18,
+                            padding: 12,
                         },
                     },
                 },
