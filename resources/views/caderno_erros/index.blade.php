@@ -250,7 +250,7 @@
                                 @csrf
                                 @method('PATCH')
                                 <label for="como-resolver-{{ $erro->id }}" class="form-label fw-semibold text-success-emphasis mb-2">Como resolver corretamente esta questão?</label>
-                                <textarea id="como-resolver-{{ $erro->id }}" name="como_resolver" class="form-control mb-3 flex-grow-1" rows="6" placeholder="Descreva o passo a passo, a regra ou o conceito correto para acertar esta questão na próxima...">{{ old('como_resolver', $erro->como_resolver) }}</textarea>
+                                <textarea id="como-resolver-{{ $erro->id }}" name="como_resolver" class="form-control mb-3 flex-grow-1" rows="6" required placeholder="Descreva o passo a passo, a regra ou o conceito correto para acertar esta questão na próxima...">{{ old('como_resolver', $erro->como_resolver) }}</textarea>
 
                                 <button type="submit" class="btn btn-success w-100 fw-semibold">
                                     <i class="fas fa-save me-1"></i> Salvar Anotação de Resolução

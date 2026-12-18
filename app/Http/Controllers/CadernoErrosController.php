@@ -87,7 +87,7 @@ class CadernoErrosController extends Controller
         }
 
         $request->validate([
-            'como_resolver' => ['nullable', 'string', 'max:2000'],
+            'como_resolver' => ['required', 'string', 'max:2000'],
         ]);
 
         $erro->update([
