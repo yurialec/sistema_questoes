@@ -4,8 +4,10 @@
 
 @section('content')
 <div class="container-fluid py-4">
-    <h4 class="mb-4 text-body">Caderno de Erros</h4>
-
+    <div class="mb-4">
+        <h4 class="mb-2 text-body">Caderno de Erros</h4>
+        <small class="d-block text-muted">Quantidade de questões: {{ $qtd }}</small>
+    </div>
     <div class="row g-4">
         <aside class="col-lg-3" aria-labelledby="titulo-filtros">
             <div class="card sq-filter-panel sq-filter-panel--sticky bg-body-tertiary">

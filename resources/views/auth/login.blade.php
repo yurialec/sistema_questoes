@@ -41,14 +41,6 @@
 
                         <!-- Password -->
                         <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="password" class="form-label fw-semibold text-body-secondary small mb-0">Senha</label>
-                                @if (Route::has('password.request'))
-                                    <a class="small text-primary text-decoration-none" href="{{ route('password.request') }}">
-                                        Esqueceu a senha?
-                                    </a>
-                                @endif
-                            </div>
                             <input 
                                 type="password" 
                                 class="form-control @error('password') is-invalid @enderror" 
@@ -61,21 +53,6 @@
                             @error('password')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                        </div>
-
-                        <!-- Remember Me -->
-                        <div class="mb-4">
-                            <div class="form-check">
-                                <input 
-                                    class="form-check-input" 
-                                    type="checkbox" 
-                                    name="remember" 
-                                    id="remember_me"
-                                >
-                                <label class="form-check-label small text-body-secondary" for="remember_me">
-                                    Lembrar de mim neste dispositivo
-                                </label>
-                            </div>
                         </div>
 
                         <!-- Submit Button -->

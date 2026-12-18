@@ -38,6 +38,7 @@ class CadernoErrosController extends Controller
         });
 
         $erros = null;
+        $qtd = 0;
 
         if ($validador->passes()) {
             $fusoArmazenamento = config('app.timezone');
@@ -61,6 +62,8 @@ class CadernoErrosController extends Controller
                 ->orderByDesc('id')
                 ->paginate(15)
                 ->appends($filtros);
+
+            $qtd = $erros->count();
         }
 
         $errosFiltros = $validador->errors();
@@ -74,11 +77,7 @@ class CadernoErrosController extends Controller
             ->sortKeysDesc()
             ->take(30);
 
-        return response()->view(
-            'caderno_erros.index',
-            compact('erros', 'filtros', 'errosFiltros', 'fusoHorario', 'diasPendentes'),
-            $errosFiltros->isEmpty() ? 200 : 422,
-        );
+        return response()->view('caderno_erros.index', compact('erros', 'filtros', 'errosFiltros', 'fusoHorario', 'diasPendentes', 'qtd'));
     }
 
     public function updateComoResolver(Request $request, CadernoErro $erro)
